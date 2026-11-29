@@ -161,10 +161,10 @@ export default function CheckoutPage() {
       <Container className="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-[45px] lg:gap-[75px]">
         <div>
           <SectionKicker number={t.checkout.kickerNumber} label={t.checkout.kickerLabel} />
-          <h2 className="font-serif font-medium text-[clamp(34px,4vw,55px)] leading-[1.2] text-maroon m-0 mt-3 mb-2">
+          <h1 className="font-serif font-medium text-[clamp(34px,4vw,55px)] leading-[1.2] text-maroon m-0 mt-3 mb-2">
             {t.checkout.title1}{' '}
             <em className="not-italic text-gold-light">{t.checkout.title2}</em>
-          </h2>
+          </h1>
           <p className="text-muted text-[14px] m-0 mb-6">{t.checkout.note}</p>
 
           {error && (

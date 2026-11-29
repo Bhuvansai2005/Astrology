@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button, Container, SectionKicker } from '../components/UI';
+import OptimizedImage from '../components/OptimizedImage';
 import SEO from '../components/SEO';
 import { useCart, useLanguage } from '../hooks';
 import { BUSINESS, CATEGORY_IMAGES } from '../config';
@@ -24,6 +25,16 @@ export default function BookDetailsPage() {
   } : null);
 
   const imageUrl = CATEGORY_IMAGES[slug] || bookFromConfig?.imageUrl || '';
+  const seoTitle =
+    lang === 'en' && bookFromConfig?.englishTitle
+      ? bookFromConfig.englishTitle
+      : book.title;
+  const seoDescription =
+    lang === 'en'
+      ? `${seoTitle} is a Kannada ${
+          bookFromConfig?.category === 'sacred-articles' ? 'sacred article' : 'book'
+        } available from Adya Pustaka Bhandara.`
+      : book.description;
 
   if (!book) {
     return (
@@ -63,10 +74,26 @@ export default function BookDetailsPage() {
   return (
     <div className="py-[72px] md:py-[105px] bg-paper">
       <SEO
-        title={book.title}
-        description={book.description}
+        title={seoTitle}
+        description={seoDescription}
         image={imageUrl}
         type="book"
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'Book',
+          name: seoTitle,
+          description: seoDescription,
+          image: imageUrl.startsWith('http') ? imageUrl : `https://adyapustakabhandara.com${imageUrl}`,
+          url: `https://adyapustakabhandara.com/books/${slug}`,
+          inLanguage: 'kn',
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'INR',
+            price: book.price,
+            availability: 'https://schema.org/InStock',
+            url: `https://adyapustakabhandara.com/books/${slug}`,
+          },
+        }}
       />
       <Container>
         <div className="text-xs text-muted mb-8 flex items-center gap-2">
@@ -83,9 +110,15 @@ export default function BookDetailsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1.9fr] gap-8 md:gap-14 bg-white border border-line p-6 md:p-12 mb-16">
           <div className="relative">
-            <div
-              className="h-[380px] md:h-[460px] bg-paper bg-contain bg-center bg-no-repeat rounded-sm relative border border-line"
-              style={{ backgroundImage: `url(${imageUrl})` }}
+            <OptimizedImage
+              src={imageUrl}
+              alt={book.title}
+              width="600"
+              height="800"
+              fetchPriority="high"
+              decoding="async"
+              pictureClassName="block h-[380px] w-full md:h-[460px]"
+              className="h-full w-full rounded-sm border border-line bg-paper object-contain"
             />
             <div className="mt-4 flex justify-between text-xs text-muted">
               <span>{dp.catalogue}</span>

@@ -11,6 +11,7 @@ export default function SEO({
   canonical,
   image = DEFAULT_IMAGE,
   type = 'website',
+  structuredData,
 }) {
   const { pathname } = useLocation();
   const { lang } = useLanguage();
@@ -72,5 +73,13 @@ export default function SEO({
     link.setAttribute('href', canonicalUrl);
   }, [pageTitle, pageDesc, canonicalUrl, ogImage, type, isKn]);
 
-  return null;
+  if (!structuredData) return null;
+
+  const serializedStructuredData = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializedStructuredData }}
+    />
+  );
 }

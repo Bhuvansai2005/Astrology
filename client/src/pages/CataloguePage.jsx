@@ -11,6 +11,7 @@ import {
   RotateCcw,
   BookOpen,
 } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CategoryCard, Container, SectionKicker } from '../components/UI';
 import SEO from '../components/SEO';
 import { useCart, useLanguage } from '../hooks';
@@ -19,8 +20,12 @@ import { CATALOG_ITEMS } from '../categories';
 const ITEMS_PER_PAGE = 24;
 
 export default function CataloguePage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
+  const requestedCategory = searchParams.get('category');
+  const selectedCategory = CATALOG_ITEMS.some((book) => book.category === requestedCategory)
+    ? requestedCategory
+    : 'all';
   const [sortBy, setSortBy] = useState('default'); // 'default', 'price-low', 'price-high', 'newest', 'alpha-asc', 'alpha-desc'
   const [currentPage, setCurrentPage] = useState(1);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
@@ -127,7 +132,10 @@ export default function CataloguePage() {
   };
 
   const handleCategorySelect = (catId) => {
-    setSelectedCategory(catId);
+    setSearchParams(
+      catId === 'all' ? {} : { category: catId },
+      { replace: true }
+    );
     setCurrentPage(1);
     setIsLoading(true);
     setTimeout(() => setIsLoading(false), 200);
@@ -155,7 +163,7 @@ export default function CataloguePage() {
 
   const handleResetFilters = () => {
     setSearchQuery('');
-    setSelectedCategory('all');
+    setSearchParams({}, { replace: true });
     setSortBy('default');
     setCurrentPage(1);
   };
@@ -163,14 +171,30 @@ export default function CataloguePage() {
   const selectedCategoryLabel =
     cp.filters?.find((f) => f.id === selectedCategory)?.label ||
     (isKn ? 'ಎಲ್ಲಾ ವಿಭಾಗಗಳು' : 'All Categories');
+  const categoryBookCount = categoryCounts[selectedCategory] || totalBooks;
+  const seoTitle =
+    selectedCategory === 'all'
+      ? cp.heading || (isKn ? 'ಗ್ರಂಥ ಭಂಡಾರ' : 'Books Catalogue')
+      : selectedCategoryLabel;
+  const seoDescription =
+    selectedCategory === 'all'
+      ? cp.subheading
+      : isKn
+        ? `${selectedCategoryLabel} ವಿಭಾಗದ ${categoryBookCount} ಅಧಿಕೃತ ಗ್ರಂಥಗಳನ್ನು ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರದಲ್ಲಿ ಅನ್ವೇಷಿಸಿ.`
+        : `Explore ${categoryBookCount} ${selectedCategoryLabel.toLowerCase()} from Adya Pustaka Bhandara.`;
+  const canonical =
+    selectedCategory === 'all'
+      ? 'https://adyapustakabhandara.com/books'
+      : `https://adyapustakabhandara.com/books?category=${encodeURIComponent(selectedCategory)}`;
 
   const hasActiveFilters = selectedCategory !== 'all' || searchQuery.trim() !== '' || sortBy !== 'default';
 
   return (
     <div className="py-[60px] md:py-[90px] bg-paper min-h-screen">
       <SEO
-        title={cp.heading || (isKn ? 'ಗ್ರಂಥ ಭಂಡಾರ' : 'Books Catalogue')}
-        description={cp.subheading}
+        title={seoTitle}
+        description={seoDescription}
+        canonical={canonical}
       />
       <Container>
         {/* Page Header */}
@@ -288,10 +312,10 @@ export default function CataloguePage() {
                 const count = categoryCounts[cat.id] || 0;
                 const isSelected = selectedCategory === cat.id;
                 return (
-                  <button
+                  <Link
                     key={cat.id}
-                    type="button"
-                    onClick={() => handleCategorySelect(cat.id)}
+                    to={cat.id === 'all' ? '/books' : `/books?category=${encodeURIComponent(cat.id)}`}
+                    aria-current={isSelected ? 'page' : undefined}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all duration-200 border ${
                       isSelected
                         ? 'bg-maroon text-white border-maroon shadow-xs'
@@ -306,7 +330,7 @@ export default function CataloguePage() {
                     >
                       {count}
                     </span>
-                  </button>
+                  </Link>
                 );
               })}
             </div>
@@ -434,9 +458,9 @@ export default function CataloguePage() {
         ) : paginatedBooks.length === 0 ? (
           /* Empty State */
           <div className="text-center py-20 px-6 bg-white border border-line rounded-xs max-w-xl mx-auto shadow-xs">
-            <h3 className="font-serif font-semibold text-xl text-maroon mb-2">
+            <h2 className="font-serif font-semibold text-xl text-maroon mb-2">
               {isKn ? 'ಯಾವುದೇ ಗ್ರಂಥಗಳು ಕಂಡುಬಂದಿಲ್ಲ' : 'No Books Found'}
-            </h3>
+            </h2>
             <p className="text-muted text-sm max-w-md mx-auto mb-6 leading-relaxed">
               {searchQuery
                 ? isKn

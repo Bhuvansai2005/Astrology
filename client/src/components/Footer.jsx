@@ -24,9 +24,9 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="m-0 mb-[18px] text-gold-footer uppercase text-[10px] tracking-[0.15em] font-bold">
+          <h2 className="m-0 mb-[18px] text-gold-footer uppercase text-[10px] tracking-[0.15em] font-bold">
             {t.footer.exploreHeading}
-          </h4>
+          </h2>
           <Link to="/about" className="block text-footer-link text-[12px] my-[9px] hover:text-white transition-colors duration-200">
             {t.nav.about}
           </Link>
@@ -45,9 +45,9 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="m-0 mb-[18px] text-gold-footer uppercase text-[10px] tracking-[0.15em] font-bold">
+          <h2 className="m-0 mb-[18px] text-gold-footer uppercase text-[10px] tracking-[0.15em] font-bold">
             {t.footer.consultationsHeading}
-          </h4>
+          </h2>
           <Link to="/services/astrology" className="block text-footer-link text-[12px] my-[9px] hover:text-white transition-colors duration-200">
             {t.nav.servicesDropdown.astrology}
           </Link>
@@ -63,9 +63,9 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="m-0 mb-[18px] text-gold-footer uppercase text-[10px] tracking-[0.15em] font-bold">
+          <h2 className="m-0 mb-[18px] text-gold-footer uppercase text-[10px] tracking-[0.15em] font-bold">
             {t.footer.connectHeading}
-          </h4>
+          </h2>
           <a href={BUSINESS.phoneLinks[0]} className="block text-footer-link text-[12px] my-[9px] hover:text-white transition-colors duration-200">
             {BUSINESS.phone[0]}
           </a>

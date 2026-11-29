@@ -1,4 +1,5 @@
 import { Button, Container, SectionKicker } from '../components/UI';
+import OptimizedImage from '../components/OptimizedImage';
 import SEO from '../components/SEO';
 import { useLanguage } from '../hooks';
 import { BUSINESS } from '../config';
@@ -41,11 +42,15 @@ export default function AboutPage() {
 
         <div className="bg-cream border border-line p-8 md:p-12 mb-16">
           <div className="grid items-start gap-8 md:grid-cols-[200px_minmax(0,1fr)]">
-            <img
+            <OptimizedImage
               src="/images/brand/chandrashekar-adya.jpeg"
               alt={ap.scholarName}
+              width="200"
+              height="200"
               loading="lazy"
-              className="mx-auto h-44 w-44 rounded-full border-4 border-gold object-cover shadow-sm md:mx-0 md:h-[200px] md:w-[200px]"
+              decoding="async"
+              pictureClassName="mx-auto block h-44 w-44 md:mx-0 md:h-[200px] md:w-[200px]"
+              className="h-full w-full rounded-full border-4 border-gold object-cover shadow-sm"
             />
             <div className="max-w-3xl">
               <SectionKicker number={ap.scholarKickerNum} label={ap.scholarRoleLabel} />

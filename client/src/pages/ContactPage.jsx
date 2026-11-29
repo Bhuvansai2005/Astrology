@@ -1,4 +1,5 @@
 import { Button, Container, SectionKicker } from '../components/UI';
+import OptimizedImage from '../components/OptimizedImage';
 import SEO from '../components/SEO';
 import { LocationSection } from '../components/Layout';
 import {
@@ -72,12 +73,15 @@ export default function ContactPage() {
             <p className="m-0 text-xs tracking-[0.3em] text-maroon" aria-hidden="true">
               ॥ ॐ ॥
             </p>
-            <img
+            <OptimizedImage
               src="/images/brand/adya-logo.jpeg"
               alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+              width="160"
+              height="96"
               loading="lazy"
               decoding="async"
-              className="mx-auto my-3 h-20 w-32 object-contain sm:h-24 sm:w-40"
+              pictureClassName="mx-auto my-3 block h-20 w-32 sm:h-24 sm:w-40"
+              className="h-full w-full object-contain"
             />
             <SectionKicker
               number={cp.kickerNumber}

@@ -3,6 +3,50 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react';
 export const LanguageContext = createContext();
 export const CartContext = createContext();
 
+const revealObservers = new Map();
+const revealTargets = new Map();
+
+function observeRevealTarget(element, threshold, onVisible) {
+  const normalizedThreshold = Math.min(threshold, 0.05);
+  let observer = revealObservers.get(normalizedThreshold);
+
+  if (!observer) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          const target = revealTargets.get(entry.target);
+          if (!target) return;
+
+          target.onVisible();
+          target.observer.unobserve(entry.target);
+          revealTargets.delete(entry.target);
+        });
+
+        if (![...revealTargets.values()].some((target) => target.observer === observer)) {
+          observer.disconnect();
+          revealObservers.delete(normalizedThreshold);
+        }
+      },
+      { threshold: normalizedThreshold, rootMargin: '80px 0px' }
+    );
+    revealObservers.set(normalizedThreshold, observer);
+  }
+
+  revealTargets.set(element, { observer, onVisible });
+  observer.observe(element);
+
+  return () => {
+    observer.unobserve(element);
+    revealTargets.delete(element);
+    if (![...revealTargets.values()].some((target) => target.observer === observer)) {
+      observer.disconnect();
+      revealObservers.delete(normalizedThreshold);
+    }
+  };
+}
+
 export function useLanguage() {
   const context = useContext(LanguageContext);
   if (!context) {
@@ -27,36 +71,8 @@ export function useRevealOnScroll(threshold = 0.01) {
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
-
-    const rect = element.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 80) {
-      const raf = requestAnimationFrame(() => setIsVisible(true));
-      return () => cancelAnimationFrame(raf);
-    }
-
-    if (typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(element);
-        }
-      },
-      { threshold: Math.min(threshold, 0.05), rootMargin: '80px 0px' }
-    );
-
-    observer.observe(element);
-
-    const fallbackTimer = setTimeout(() => {
-      setIsVisible(true);
-    }, 1200);
-
-    return () => {
-      observer.disconnect();
-      clearTimeout(fallbackTimer);
-    };
+    if (!element || typeof IntersectionObserver === 'undefined') return;
+    return observeRevealTarget(element, threshold, () => setIsVisible(true));
   }, [threshold]);
 
   return [ref, isVisible];

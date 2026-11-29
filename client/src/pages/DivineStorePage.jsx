@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button, Container, SectionKicker } from '../components/UI';
 import SEO from '../components/SEO';
+import OptimizedImage from '../components/OptimizedImage';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { useLanguage } from '../hooks';
 import { BUSINESS } from '../config';
@@ -83,10 +84,14 @@ export default function DivineStorePage() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-8">
               <div className="md:col-span-5 flex justify-center">
                 <div className="relative aspect-square w-full max-w-sm overflow-hidden border-2 border-gold/70 bg-paper-gold/20 shadow-md">
-                  <img
+                  <OptimizedImage
                     src={activeItem.imageUrl}
                     alt={isKn ? activeItem.title : activeItem.enTitle}
+                    width="600"
+                    height="600"
+                    fetchPriority="high"
                     className="h-full w-full object-cover"
+                    pictureClassName="absolute inset-0 block h-full w-full"
                   />
                   <span className="absolute bottom-2 left-2 border border-gold/40 bg-cream-light/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-maroon">
                     {activeItem.sanskritLabel}
@@ -324,11 +329,15 @@ export default function DivineStorePage() {
                 className="group border border-gold/60 bg-white p-3 text-left transition-all hover:border-maroon hover:shadow-md"
               >
                 <div className="aspect-square w-full overflow-hidden border border-gold/30 bg-paper-gold/20 mb-2">
-                  <img
+                  <OptimizedImage
                     src={other.imageUrl}
                     alt={isKn ? other.title : other.enTitle}
+                    width="240"
+                    height="240"
                     className="h-full w-full object-cover transition-transform group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
+                    pictureClassName="block h-full w-full"
                   />
                 </div>
                 <p className="m-0 font-serif text-sm font-bold text-maroon group-hover:text-gold-dark line-clamp-1">

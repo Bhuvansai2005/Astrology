@@ -7,6 +7,7 @@
   --color-saffron: #bf632c;
   --color-saffron-hover: #d27939;
   --color-gold: #c9994b;
+  --color-gold-dark: #76501d;
   --color-gold-light: #e3b46b;
   --color-gold-pale: #e0b875;
   --color-gold-warm: #e2ad62;
@@ -14,7 +15,7 @@
   --color-gold-ornament: rgba(220,179,111,.23);
   --color-gold-footer: #d7aa68;
   --color-gold-border: #c79150;
-  --color-gold-rich: #efc37e;
+  --color-gold-rich: #805414;
   --color-cream: #f6f0e5;
   --color-cream-light: #f9f2e7;
   --color-cream-warm: #f2ecdf;
@@ -56,6 +57,10 @@
   --animate-reveal-up: reveal-up 0.7s ease forwards;
   --animate-slide-in-right: slide-in-right 0.3s ease forwards;
   --animate-fade-in: fade-in 0.25s ease forwards;
+}
+
+.text-gold {
+  color: var(--color-gold-dark);
 }
 
 @keyframes reveal-up {

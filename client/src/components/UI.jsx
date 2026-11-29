@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage, useRevealOnScroll } from '../hooks';
+import OptimizedImage from './OptimizedImage';
 
 export function Container({ children, className = '' }) {
   return (
@@ -159,7 +160,7 @@ export function CategoryCard({
         {!isImgLoaded && (
           <div className="absolute inset-0 bg-gradient-to-r from-cream-light via-cream to-cream-light animate-pulse" />
         )}
-        <img
+        <OptimizedImage
           src={imageUrl}
           alt={title}
           width="240"
@@ -168,6 +169,7 @@ export function CategoryCard({
           decoding="async"
           onLoad={() => setIsImgLoaded(true)}
           onError={() => setIsImgLoaded(true)}
+          pictureClassName="absolute inset-0 block h-full w-full"
           className={`w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-105 ${
             isImgLoaded ? 'opacity-100' : 'opacity-0'
           }`}

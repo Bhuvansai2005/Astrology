@@ -2,6 +2,7 @@ import {
   Button,
   Container,
 } from '../components/UI';
+import OptimizedImage from '../components/OptimizedImage';
 import { Link } from 'react-router-dom';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { useLanguage, useRevealOnScroll } from '../hooks';
@@ -56,14 +57,34 @@ export default function HomePage() {
     <>
       {/* Hero Section */}
       <section
-        className="relative min-h-[650px] flex items-center overflow-hidden bg-maroon-dark bg-cover bg-center"
-        style={{
-          backgroundImage: `linear-gradient(90deg, rgba(49,17,17,.92) 0%, rgba(49,17,17,.63) 45%, rgba(49,17,17,.26)), url(${HERO_IMAGES.hero})`,
-        }}
+        className="relative min-h-[650px] flex items-center overflow-hidden bg-maroon-dark"
       >
-        <Container>
+        <picture className="absolute inset-0 block h-full w-full">
+          <source media="(max-width: 700px)" srcSet={HERO_IMAGES.heroMobile} />
+          <source
+            media="(min-width: 701px) and (max-width: 1200px)"
+            srcSet={HERO_IMAGES.heroTablet}
+          />
+          <img
+            src={HERO_IMAGES.hero}
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        </picture>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'linear-gradient(90deg, rgba(49,17,17,.92) 0%, rgba(49,17,17,.63) 45%, rgba(49,17,17,.26))',
+          }}
+        />
+        <Container className="relative z-10">
           <div className="relative text-white py-[70px] md:py-[82px] animate-reveal-up">
-            <p className="text-[10px] tracking-[0.2em] font-bold text-gold uppercase flex items-center gap-[10px] m-0">
+            <p className="text-[10px] tracking-[0.2em] font-bold text-gold-light uppercase flex items-center gap-[10px] m-0">
               <span className="inline-block w-[34px] h-[1px] bg-current" aria-hidden="true" />
               {t.hero.eyebrow}
             </p>
@@ -93,14 +114,14 @@ export default function HomePage() {
             </div>
 
             <div className="mt-[70px] text-[10px] tracking-[0.13em] uppercase text-gold-muted flex items-center">
-              <span className="text-gold text-[18px] mr-2">✺</span>
+              <span className="text-gold-light text-[18px] mr-2">✺</span>
               {t.hero.note}
             </div>
           </div>
         </Container>
 
         <div
-          className="absolute right-[4%] md:right-[9%] bottom-[7%] md:bottom-[8%] text-gold-ornament font-serif text-[100px] md:text-[180px] select-none pointer-events-none leading-none"
+          className="absolute right-[4%] md:right-[9%] bottom-[7%] md:bottom-[8%] z-10 text-gold-ornament font-serif text-[100px] md:text-[180px] select-none pointer-events-none leading-none"
           aria-hidden="true"
         >
           ॐ
@@ -120,12 +141,15 @@ export default function HomePage() {
                 <p className="m-0 text-xs tracking-[0.3em] text-maroon" aria-hidden="true">
                   ॥ ॐ ॥
                 </p>
-                <img
+                <OptimizedImage
                   src="/images/brand/adya-logo.jpeg"
                   alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  width="192"
+                  height="128"
                   loading="lazy"
                   decoding="async"
-                  className="mx-auto my-3 h-24 w-36 object-contain sm:h-32 sm:w-48"
+                  pictureClassName="mx-auto my-3 block h-24 w-36 sm:h-32 sm:w-48"
+                  className="h-full w-full object-contain"
                 />
                 <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
                   {isKn ? '02 • ಧಾರ್ಮಿಕ ಆಚರಣೆಗಳು' : '02 • VEDIC RITUAL SERVICES'}
@@ -203,12 +227,15 @@ export default function HomePage() {
                 <p className="m-0 text-xs tracking-[0.3em] text-maroon" aria-hidden="true">
                   ॥ ॐ ॥
                 </p>
-                <img
+                <OptimizedImage
                   src="/images/brand/adya-logo.jpeg"
                   alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  width="160"
+                  height="96"
                   loading="lazy"
                   decoding="async"
-                  className="mx-auto my-3 h-20 w-32 object-contain sm:h-24 sm:w-40"
+                  pictureClassName="mx-auto my-3 block h-20 w-32 sm:h-24 sm:w-40"
+                  className="h-full w-full object-contain"
                 />
                 <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
                   {isKn ? '03 • ಸಿದ್ಧ ಯಂತ್ರಗಳು' : '03 • SACRED YANTRAS'}
@@ -248,12 +275,15 @@ export default function HomePage() {
                 <p className="m-0 text-xs tracking-[0.3em] text-maroon" aria-hidden="true">
                   ॥ ॐ ॥
                 </p>
-                <img
+                <OptimizedImage
                   src="/images/brand/adya-logo.jpeg"
                   alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  width="192"
+                  height="128"
                   loading="lazy"
                   decoding="async"
-                  className="mx-auto my-3 h-24 w-36 object-contain sm:h-32 sm:w-48"
+                  pictureClassName="mx-auto my-3 block h-24 w-36 sm:h-32 sm:w-48"
+                  className="h-full w-full object-contain"
                 />
                 <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
                   {isKn ? '04 • ಪವಿತ್ರ ಧಾರ್ಮಿಕ ಪರಿಕರಗಳು' : '04 • SACRED SPIRITUAL ARTICLES'}
@@ -309,12 +339,15 @@ export default function HomePage() {
                 <p className="m-0 text-xs tracking-[0.3em] text-maroon" aria-hidden="true">
                   ॥ ॐ ॥
                 </p>
-                <img
+                <OptimizedImage
                   src="/images/brand/adya-logo.jpeg"
                   alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  width="160"
+                  height="96"
                   loading="lazy"
                   decoding="async"
-                  className="mx-auto my-3 h-20 w-32 object-contain sm:h-24 sm:w-40"
+                  pictureClassName="mx-auto my-3 block h-20 w-32 sm:h-24 sm:w-40"
+                  className="h-full w-full object-contain"
                 />
                 <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
                   {isKn ? '05 • ಸಮಗ್ರ ಸೌಲಭ್ಯಗಳು' : '05 • EXPERT CONSULTANCY SERVICES'}
@@ -367,12 +400,15 @@ export default function HomePage() {
                 <p className="m-0 text-xs tracking-[0.3em] text-maroon" aria-hidden="true">
                   ॥ ॐ ॥
                 </p>
-                <img
+                <OptimizedImage
                   src="/images/brand/adya-logo.jpeg"
                   alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  width="160"
+                  height="96"
                   loading="lazy"
                   decoding="async"
-                  className="mx-auto my-3 h-20 w-32 object-contain sm:h-24 sm:w-40"
+                  pictureClassName="mx-auto my-3 block h-20 w-32 sm:h-24 sm:w-40"
+                  className="h-full w-full object-contain"
                 />
                 <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
                   {isKn ? '06 • ಜ್ಞಾನ ಬೋಧನೆ' : '06 • ACADEMIC COURSES'}

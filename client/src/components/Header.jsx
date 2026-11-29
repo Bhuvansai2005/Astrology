@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Container } from './UI';
+import OptimizedImage from './OptimizedImage';
 import { useLanguage } from '../hooks';
 import { BUSINESS } from '../config';
 
@@ -15,14 +16,14 @@ export function Brand({ variant = 'default', className = '' }) {
       className={`inline-flex items-center gap-2.5 sm:gap-3 select-none shrink-0 ${isLight ? 'text-footer-brand' : 'text-maroon'
         } ${className}`}
     >
-      <img
+      <OptimizedImage
         src="/images/brand/adya-logo.jpeg"
         alt="Adya Pustaka Bhandara Logo"
         width="72"
         height="48"
-        fetchpriority="high"
         decoding="async"
-        className="w-[68px] h-[46px] sm:w-[72px] sm:h-[48px] object-contain rounded-sm shrink-0 bg-[#fff9eb]"
+        pictureClassName="block h-[46px] w-[68px] shrink-0 sm:h-[48px] sm:w-[72px]"
+        className="h-full w-full object-contain rounded-sm bg-[#fff9eb]"
       />
       <span className="max-w-[215px] sm:max-w-[260px] xl:max-w-[320px]">
         <strong

@@ -18,7 +18,9 @@ export const BUSINESS = {
 };
 
 export const HERO_IMAGES = {
-  hero: 'https://images.unsplash.com/photo-1603366615917-1fa6dad5c4fa?auto=format&fit=crop&w=2000&q=85',
+  hero: 'https://images.unsplash.com/photo-1603366615917-1fa6dad5c4fa?auto=format&fit=crop&w=1600&q=75',
+  heroTablet: 'https://images.unsplash.com/photo-1603366615917-1fa6dad5c4fa?auto=format&fit=crop&w=1024&q=75',
+  heroMobile: 'https://images.unsplash.com/photo-1603366615917-1fa6dad5c4fa?auto=format&fit=crop&w=640&q=75',
   about: '/images/yoga-ayurveda/charaka-samhite.webp',
   location: '/images/dharmashastra/dharmasindhu.webp',
 };
