@@ -1,4 +1,5 @@
 import { Button, Container, SectionKicker } from '../components/UI';
+import SEO from '../components/SEO';
 import { useLanguage } from '../hooks';
 import { BUSINESS } from '../config';
 
@@ -15,6 +16,7 @@ function ServiceGridPage({
 }) {
   return (
     <div className="py-[72px] md:py-[105px] bg-paper">
+      <SEO title={page.title} description={page.subtitle} />
       <Container>
         <div className="mb-12">
           <SectionKicker number={page.kickerNumber} label={page.kickerLabel} />

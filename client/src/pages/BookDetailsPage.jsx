@@ -1,7 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button, Container, SectionKicker } from '../components/UI';
+import SEO from '../components/SEO';
 import { useCart, useLanguage } from '../hooks';
-import { BUSINESS, CATALOG_ITEMS, CATEGORY_IMAGES } from '../config';
+import { BUSINESS, CATEGORY_IMAGES } from '../config';
+import { CATALOG_ITEMS } from '../categories';
 
 export default function BookDetailsPage() {
   const { slug } = useParams();
@@ -26,6 +28,7 @@ export default function BookDetailsPage() {
   if (!book) {
     return (
       <div className="py-[72px] md:py-[105px] bg-paper">
+        <SEO title={lang === 'kn' ? 'ಗ್ರಂಥ ಲಭ್ಯವಿಲ್ಲ' : 'Book Not Found'} />
         <Container>
           <div className="text-center py-16 px-6 bg-white border border-line max-w-lg mx-auto">
             <h1 className="font-serif font-medium text-2xl md:text-3xl text-maroon mb-3">
@@ -59,6 +62,12 @@ export default function BookDetailsPage() {
 
   return (
     <div className="py-[72px] md:py-[105px] bg-paper">
+      <SEO
+        title={book.title}
+        description={book.description}
+        image={imageUrl}
+        type="book"
+      />
       <Container>
         <div className="text-xs text-muted mb-8 flex items-center gap-2">
           <Link to="/" className="hover:text-saffron">

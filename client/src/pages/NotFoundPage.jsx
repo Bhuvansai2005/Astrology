@@ -1,4 +1,5 @@
 import { Button, Container } from '../components/UI';
+import SEO from '../components/SEO';
 import { useLanguage } from '../hooks';
 
 export default function NotFoundPage() {
@@ -7,6 +8,7 @@ export default function NotFoundPage() {
 
   return (
     <div className="py-24 text-center bg-cream min-h-[60vh] flex items-center">
+      <SEO title={nf.title || '404 - Page Not Found'} />
       <Container>
         <span className="mx-auto mb-4 block font-serif text-5xl text-gold select-none leading-none" aria-hidden="true">
           ॐ

@@ -1,4 +1,5 @@
 import { Container, SectionKicker } from '../components/UI';
+import SEO from '../components/SEO';
 
 const policySections = [
   {
@@ -73,26 +74,23 @@ const termsSections = [
     body: 'Delivery and collection arrangements will be communicated during order confirmation. Delivery availability, estimated timelines, and charges may depend on the customer’s location. Customers must provide accurate contact and delivery details. Any specific delivery commitment will be communicated before the order is finalised. We will inform customers about unexpected delivery delays.',
   },
   {
-    title: '7. Cancellation, Returns and Refunds',
-    body: 'Customers who wish to cancel an order should contact us as soon as possible. Cancellation requests will be handled based on the order’s processing and delivery status. If a book is received damaged, defective, or incorrect, customers should contact us with their order details and relevant photographs where applicable. Return, replacement, and refund requests will be handled in accordance with applicable policies and consumer protection laws. Approved refunds will be processed through an appropriate payment method within the applicable timeframe. Please contact us for assistance.',
-  },
-  {
-    title: '8. Customer Responsibilities',
+    title: '7. Customer Responsibilities',
     body: 'Customers agree to provide accurate contact and delivery information; check selected books, quantities, and order details before submitting an order; use the website only for lawful purposes; avoid activities that may disrupt or damage the website; and not attempt unauthorised access to the website or its administrative features.',
   },
   {
-    title: '9. Privacy',
+    title: '8. Privacy',
     body: 'Your personal information will be handled in accordance with our Privacy Policy. Please read our Privacy Policy to understand how we collect, use, and protect the information you provide when browsing our website or placing an order.',
   },
   {
-    title: '10. Contact and Updates',
-    body: 'For questions about products, orders, payments, delivery, cancellations, returns, or these Terms and Conditions, please visit our Contact Us page. We may update these Terms and Conditions when our website, business practices, or legal requirements change. The revised version will be published on this page with an updated Last Updated date.',
+    title: '9. Contact and Updates',
+    body: 'For questions about products, orders, payments, delivery, or these Terms and Conditions, please visit our Contact Us page. We may update these Terms and Conditions when our website, business practices, or legal requirements change. The revised version will be published on this page with an updated Last Updated date.',
   },
 ];
 
 function LegalPage({ title, label, sections, updated }) {
   return (
     <div className="bg-paper py-[72px] md:py-[105px]">
+      <SEO title={title} />
       <Container>
         <div className="max-w-3xl mx-auto">
           <SectionKicker number="LEGAL" label={label} />

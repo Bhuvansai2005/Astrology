@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button, Container, SectionKicker } from '../components/UI';
 import { useCart, useLanguage } from '../hooks';
-import { BUSINESS, CATALOG_ITEMS } from '../config';
+import { BUSINESS } from '../config';
+import { CATALOG_ITEMS } from '../categories';
 
 // Defensive sanitizer to prevent WhatsApp markdown formatting disruption or injection
 function sanitizeText(str = '') {

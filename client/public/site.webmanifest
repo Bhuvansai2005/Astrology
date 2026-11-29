@@ -1,0 +1,21 @@
+{
+  "name": "ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ | Adya Pustaka Bhandara",
+  "short_name": "ಆದ್ಯ ಭಂಡಾರ",
+  "description": "ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ ಹಾಗೂ ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#9c412e",
+  "icons": [
+    {
+      "src": "/images/brand/adya-logo.jpeg",
+      "sizes": "192x192 512x512",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "32x32 64x64",
+      "type": "image/png"
+    }
+  ]
+}

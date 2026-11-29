@@ -1,4 +1,5 @@
 import { Button, Container, SectionKicker } from '../components/UI';
+import SEO from '../components/SEO';
 import { useLanguage } from '../hooks';
 import { BUSINESS } from '../config';
 
@@ -8,6 +9,7 @@ export default function AboutPage() {
 
   return (
     <div className="py-[72px] md:py-[105px] bg-paper">
+      <SEO title={ap.title} description={ap.subtitle} />
       <Container>
         <div className="mb-12">
           <SectionKicker number={ap.kickerNumber} label={ap.kickerLabel} />

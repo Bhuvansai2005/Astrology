@@ -1,4 +1,5 @@
 import { Button, Container, SectionKicker } from '../components/UI';
+import SEO from '../components/SEO';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { useLanguage } from '../hooks';
 import { BUSINESS } from '../config';
@@ -9,6 +10,7 @@ export default function ClassesPage() {
 
   return (
     <div className="py-[72px] md:py-[105px] bg-paper">
+      <SEO title={cp.title} description={cp.subtitle} />
       <Container>
         <div className="mb-12">
           <SectionKicker number={cp.kickerNumber} label={cp.kickerLabel} />

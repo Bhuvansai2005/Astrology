@@ -12,27 +12,28 @@ export function Brand({ variant = 'default', className = '' }) {
     <Link
       to="/"
       aria-label="Adya Jyothirvijnana Samshodhana Kendra and Adya Pustaka Bhandara home"
-      className={`inline-flex items-center gap-2.5 sm:gap-3 select-none shrink-0 ${
-        isLight ? 'text-footer-brand' : 'text-maroon'
-      } ${className}`}
+      className={`inline-flex items-center gap-2.5 sm:gap-3 select-none shrink-0 ${isLight ? 'text-footer-brand' : 'text-maroon'
+        } ${className}`}
     >
       <img
         src="/images/brand/adya-logo.jpeg"
-        alt=""
+        alt="Adya Pustaka Bhandara Logo"
+        width="72"
+        height="48"
+        fetchpriority="high"
+        decoding="async"
         className="w-[68px] h-[46px] sm:w-[72px] sm:h-[48px] object-contain rounded-sm shrink-0 bg-[#fff9eb]"
       />
       <span className="max-w-[215px] sm:max-w-[260px] xl:max-w-[320px]">
         <strong
-          className={`block font-serif font-semibold leading-[1.2] ${
-            isLight ? 'text-[16px] md:text-[18px]' : 'text-[12px] sm:text-[13px] xl:text-[14px]'
-          }`}
+          className={`block font-serif font-semibold leading-[1.2] ${isLight ? 'text-[16px] md:text-[18px]' : 'text-[12px] sm:text-[13px] xl:text-[14px]'
+            }`}
         >
           {t.brand.title}
         </strong>
         <small
-          className={`block text-[8.5px] sm:text-[9px] tracking-[0.14em] mt-[3px] font-sans font-normal uppercase ${
-            isLight ? 'text-footer-text' : 'text-muted'
-          }`}
+          className={`block text-[8.5px] sm:text-[9px] tracking-[0.14em] mt-[3px] font-sans font-normal uppercase ${isLight ? 'text-footer-text' : 'text-muted'
+            }`}
         >
           {t.brand.subtitle}
         </small>
@@ -62,7 +63,7 @@ export function TopStrip() {
             className="px-2.5 py-0.5 border border-gold text-gold-light hover:bg-gold hover:text-maroon-dark font-bold text-[10px] tracking-wider transition-colors rounded-xs cursor-pointer flex items-center gap-1"
             title="Choose language / ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ"
           >
-            <span className="text-xs">🌐</span>
+            <span className="text-xs">A/ಅ</span>
             <span>{t.topStrip.langToggle}</span>
           </button>
         </div>
@@ -142,6 +143,8 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={() => setServicesOpen((prev) => !prev)}
+                    aria-expanded={servicesOpen}
+                    aria-haspopup="true"
                     className="flex items-center gap-1 py-1 text-ink hover:text-saffron transition-colors cursor-pointer font-semibold text-[12px] xl:text-[13px] whitespace-nowrap"
                   >
                     {item.label} <span className="text-[10px]">▾</span>
@@ -177,11 +180,10 @@ export default function Header() {
                 key={item.label}
                 to={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`py-3 lg:py-0 whitespace-nowrap shrink-0 transition-colors duration-250 ${
-                  location.pathname === item.href
+                className={`py-3 lg:py-0 whitespace-nowrap shrink-0 transition-colors duration-250 ${location.pathname === item.href
                     ? 'text-saffron font-bold'
                     : 'text-ink hover:text-saffron'
-                }`}
+                  }`}
               >
                 {item.label}
               </Link>

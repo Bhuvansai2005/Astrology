@@ -1,4 +1,5 @@
 import { Button, Container, SectionKicker } from '../components/UI';
+import SEO from '../components/SEO';
 import { useLanguage } from '../hooks';
 import { BUSINESS } from '../config';
 
@@ -21,6 +22,10 @@ export default function YantrasPage() {
 
   return (
     <section className="bg-paper py-[72px] md:py-[105px]">
+      <SEO
+        title={isKn ? 'ಸಿದ್ಧ ಯಂತ್ರಗಳು' : 'Sacred Yantras'}
+        description={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರದ ಸಿದ್ಧ ಹಾಗೂ ಪ್ರತಿಷ್ಠಾಪಿತ ಯಂತ್ರಗಳು.' : 'Consecrated and energized sacred Vedic Yantras.'}
+      />
       <Container>
         <SectionKicker
           number="03"

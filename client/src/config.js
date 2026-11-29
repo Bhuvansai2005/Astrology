@@ -1,20 +1,3 @@
-import {
-  CATALOG_ITEMS,
-  BOOKS_BY_CATEGORY,
-  astrologyBooks,
-  vastuBooks,
-  prashnaBooks,
-  numerologyBooks,
-  tantraMantraBooks,
-  remediesShantiBooks,
-  vedasAgamasBooks,
-  poojaHomaBooks,
-  puranasUpanishadsBooks,
-  yogaAyurvedaBooks,
-  dharmashastraBooks,
-  sacredArticlesBooks,
-} from './categories/index.js';
-
 export const BUSINESS = {
   centre: {
     kn: 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ',
@@ -53,28 +36,4 @@ export const CATEGORY_IMAGES = {
   "yoga-ayurveda": "/images/yoga-ayurveda/charaka-samhite.webp",
   "dharmashastra": "/images/dharmashastra/dharmashastra.webp",
   "sacred-articles": "/images/sacred-articles/arishina-male.webp",
-};
-
-// Populate per-book images dynamically for any legacy lookups
-for (const item of CATALOG_ITEMS) {
-  if (item.id && item.imageUrl) {
-    CATEGORY_IMAGES[item.id] = item.imageUrl;
-  }
-}
-
-export {
-  CATALOG_ITEMS,
-  BOOKS_BY_CATEGORY,
-  astrologyBooks,
-  vastuBooks,
-  prashnaBooks,
-  numerologyBooks,
-  tantraMantraBooks,
-  remediesShantiBooks,
-  vedasAgamasBooks,
-  poojaHomaBooks,
-  puranasUpanishadsBooks,
-  yogaAyurvedaBooks,
-  dharmashastraBooks,
-  sacredArticlesBooks,
 };

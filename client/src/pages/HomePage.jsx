@@ -1,12 +1,12 @@
 import {
   Button,
   Container,
-  SectionHeading,
 } from '../components/UI';
 import { Link } from 'react-router-dom';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { useLanguage, useRevealOnScroll } from '../hooks';
 import { BUSINESS, HERO_IMAGES } from '../config';
+import { DIVINE_STORE_ITEMS } from '../data/divineStore';
 
 const OTHER_FACILITIES = [
   {
@@ -39,59 +39,6 @@ const OTHER_FACILITIES = [
     enCategory: 'Property & Deal Timing',
     icon: '⚖',
   }
-];
-
-const DIVINE_STORE_ITEMS = [
-  {
-    id: 'rudrakshi-mala-6-mm',
-    title: 'ರುದ್ರಾಕ್ಷಿಗಳು',
-    enTitle: 'Rudraksha Malas & Beads',
-    sanskritLabel: 'RUDRAKSHA',
-    imageUrl: '/images/sacred-articles/rudrakshi-mala-6-mm.webp',
-    description: 'ಏಕಾಗ್ರತೆ, ಶಿವನ ಅನುಗ್ರಹ, ಮನೋಶಾಂತಿ ಹಾಗೂ ಸಕಾರಾತ್ಮಕ ಶಕ್ತಿಗಾಗಿ ಪವಿತ್ರ ಮುಖಿ ರುದ್ರಾಕ್ಷಿಗಳು ಮತ್ತು ಮಾಲೆಗಳು.',
-    enDescription: 'Authentic 5-mukhi and specialized Rudraksha prayer malas for focus, mental strength and spiritual aura.',
-    enquiryText: 'ನಮಸ್ಕಾರ, ಆದ್ಯ ಡಿವೈನ್ ಸ್ಟಾರ್‌ನಿಂದ ರುದ್ರಾಕ್ಷಿಗಳು ಹಾಗೂ ರುದ್ರಾಕ್ಷಿ ಮಾಲೆಗಳ ಮುಖಿ ಪ್ರಕಾರಗಳು, ಲಭ್ಯತೆ ಮತ್ತು ಬೆಲೆಗಳನ್ನು ತಿಳಿಸಿ.',
-  },
-  {
-    id: 'spatika-male',
-    title: 'ಸ್ಪಟಿಕ ಮಾಲೆಗಳು',
-    enTitle: 'Spatika Malas (Quartz Crystal)',
-    sanskritLabel: 'SPATIKA',
-    imageUrl: '/images/sacred-articles/spatika-mala.jpg',
-    description: 'ಶುದ್ಧ ನೈಸರ್ಗಿಕ ಸ್ಪಟಿಕ, ದೇಹದ ಶಾಖ ನಿಯಂತ್ರಣ, ಧ್ಯಾನ-ಜಪ ಸಿದ್ಧಿ ಹಾಗೂ ಮಾನಸಿಕ ಪ್ರಶಾಂತತೆಗಾಗಿ ಶ್ರೇಷ್ಠ ಮಾಲೆ.',
-    enDescription: 'Pure faceted natural quartz crystal rosary for cooling the body, deep meditation, and peaceful mind.',
-    enquiryText: 'ನಮಸ್ಕಾರ, ಆದ್ಯ ಡಿವೈನ್ ಸ್ಟಾರ್‌ನಿಂದ ನೈಸರ್ಗಿಕ ಶುದ್ಧ ಸ್ಪಟಿಕ ಮಾಲೆಗಳ ಲಭ್ಯತೆ ಮತ್ತು ಬೆಲೆಗಳನ್ನು ತಿಳಿಸಿ.',
-  },
-  {
-    id: 'navaratnagalu',
-    title: 'ನವರತ್ನಗಳು',
-    enTitle: 'Navaratnas (Nine Sacred Gems)',
-    sanskritLabel: 'NAVARATNA',
-    imageUrl: '/images/sacred-articles/navaratna.jpg',
-    description: 'ನವಗ್ರಹ ದೋಷ ನಿವಾರಣೆ, ಗ್ರಹಬಲ ವೃದ್ಧಿ ಹಾಗೂ ಭಾಗ್ಯೋದಯಕ್ಕಾಗಿ ಪರೀಕ್ಷಿತ ಅಧಿಕೃತ ನೈಸರ್ಗಿಕ ರತ್ನಗಳು.',
-    enDescription: 'Certified authentic Vedic planetary gemstones for astrological harmony and planetary propitiation.',
-    enquiryText: 'ನಮಸ್ಕಾರ, ಆದ್ಯ ಡಿವೈನ್ ಸ್ಟಾರ್‌ನಿಂದ ನವರತ್ನಗಳು ಮತ್ತು ಜಾತಕಾನುಗುಣ ರಾಶಿ ರತ್ನಗಳ ಲಭ್ಯತೆಯ ಕುರಿತು ವಿವರಗಳನ್ನು ತಿಳಿಸಿ.',
-  },
-  {
-    id: 'brasletgalu',
-    title: 'ಬ್ರಾಸ್ಲೈಟ್ಗಳು',
-    enTitle: 'Divine Energy Bracelets',
-    sanskritLabel: 'KANKANA',
-    imageUrl: '/images/sacred-articles/bracelets.jpg',
-    description: 'ರುದ್ರಾಕ್ಷಿ, ಸ್ಪಟಿಕ ಹಾಗೂ ನೈಸರ್ಗಿಕ ರತ್ನ-ಹರಳುಗಳಿಂದ ಸಿದ್ಧಪಡಿಸಲಾದ ಪವಿತ್ರ ಆಧ್ಯಾತ್ಮಿಕ ರಕ್ಷಾ ಬ್ರೇಸ್ಲೆಟ್‌ಗಳು.',
-    enDescription: 'Handcrafted healing crystal and sacred Rudraksha wrist bracelets for daily spiritual aura and protection.',
-    enquiryText: 'ನಮಸ್ಕಾರ, ಆದ್ಯ ಡಿವೈನ್ ಸ್ಟಾರ್‌ನಿಂದ ಆಧ್ಯಾತ್ಮಿಕ ಬ್ರಾಸ್ಲೈಟ್‌ಗಳ ವಿನ್ಯಾಸಗಳು, ಲಭ್ಯತೆ ಮತ್ತು ಬೆಲೆಗಳನ್ನು ತಿಳಿಸಿ.',
-  },
-  {
-    id: 'karanguli-mala',
-    title: 'ಕರಂಗೋಲಿ ಮಾಲೆ',
-    enTitle: 'Karangoli Mala (Ebony Wood)',
-    sanskritLabel: 'KARUNGALI',
-    imageUrl: '/images/sacred-articles/karanguli-mala.webp',
-    description: 'ಶತ್ರುಭಾದೆ, ದೃಷ್ಟಿದೋಷ ನಿವಾರಣೆ ಹಾಗೂ ಋಣಾತ್ಮಕ ಶಕ್ತಿಗಳಿಂದ ರಕ್ಷಣೆಗಾಗಿ ಶಿವನ ಸಾನ್ನಿಧ್ಯದಲ್ಲಿ ಪೂಜಿಸಲಾದ ಅಸಲಿ ಕರಂಗೋಲಿ ಮಾಲೆ.',
-    enDescription: 'Genuine Karungali (black ebony wood) mala energized for protection against negative energies and evil eye.',
-    enquiryText: 'ನಮಸ್ಕಾರ, ಆದ್ಯ ಡಿವೈನ್ ಸ್ಟಾರ್‌ನಿಂದ ಅಸಲಿ ಕರಂಗೋಲಿ (ಕರುಂಗಾಲಿ) ಮಾಲೆಯ ಲಭ್ಯತೆ ಮತ್ತು ವಿವರಗಳನ್ನು ತಿಳಿಸಿ.',
-  },
 ];
 
 export default function HomePage() {
@@ -160,14 +107,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. ಎರಡನೆಯದು: ಪೂಜಾ, ಪಾರಾಯಣ, ಶಾಂತಿ, ಹೋಮಗಳ ಬಗ್ಗೆ */}
+      {/* 2. Vedic Ritual Services (Pooja, Homa, Parayana, Shanti) */}
       <section id="rituals-section" className="py-6 md:py-8 bg-paper border-b border-line">
         <Container>
           <div
             ref={ritualsRef}
-            className={`transition-all duration-700 ${
-              isRitualsVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
-            }`}
+            className={`transition-all duration-700 ${isRitualsVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
+              }`}
           >
             <div className="mx-auto max-w-4xl border-2 border-maroon bg-cream-light p-1.5 shadow-sm">
               <div className="border border-gold px-5 py-8 text-center sm:px-10 md:py-10">
@@ -177,10 +123,12 @@ export default function HomePage() {
                 <img
                   src="/images/brand/adya-logo.jpeg"
                   alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  loading="lazy"
+                  decoding="async"
                   className="mx-auto my-3 h-24 w-36 object-contain sm:h-32 sm:w-48"
                 />
                 <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
-                  {isKn ? 'ಎರಡನೆಯದು • ಧಾರ್ಮಿಕ ಆಚರಣೆಗಳು' : '02 • VEDIC RITUAL SERVICES'}
+                  {isKn ? '02 • ಧಾರ್ಮಿಕ ಆಚರಣೆಗಳು' : '02 • VEDIC RITUAL SERVICES'}
                 </p>
                 <div className="mx-auto my-4 flex max-w-sm items-center gap-3 text-gold" aria-hidden="true">
                   <span className="h-px flex-1 bg-gold/60" />
@@ -188,7 +136,7 @@ export default function HomePage() {
                   <span className="h-px flex-1 bg-gold/60" />
                 </div>
                 <h2 className="m-0 font-serif text-2xl font-semibold leading-snug text-maroon sm:text-3xl">
-                  {isKn ? 'ಎಲ್ಲಾ ರೀತಿಯ ವೈದಿಕ ಸೇವೆಗಳು' : 'Vedic Rituals for Every Occasion'}
+                  {isKn ? 'ಆದ್ಯ ವೈದಿಕ ಸೇವೆಗಳು' : 'Vedic Rituals for Every Occasion'}
                 </h2>
                 <p className="mx-auto mb-6 mt-2 max-w-xl text-sm leading-relaxed text-muted">
                   {isKn
@@ -242,14 +190,13 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 3. ಮೂರನೆಯದು: ಯಂತ್ರಗಳ ಬಗ್ಗೆ (Sacred Yantras) */}
+      {/* 3. Sacred Yantras */}
       <section id="yantras-section" className="py-6 md:py-8 bg-cream-warm border-b border-line">
         <Container>
           <div
             ref={yantrasRef}
-            className={`transition-all duration-700 ${
-              isYantrasVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
-            }`}
+            className={`transition-all duration-700 ${isYantrasVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
+              }`}
           >
             <div className="mx-auto max-w-4xl border-2 border-maroon bg-cream-light p-1.5 shadow-sm">
               <div className="border border-gold px-5 py-8 text-center sm:px-10 md:py-10">
@@ -259,10 +206,12 @@ export default function HomePage() {
                 <img
                   src="/images/brand/adya-logo.jpeg"
                   alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  loading="lazy"
+                  decoding="async"
                   className="mx-auto my-3 h-20 w-32 object-contain sm:h-24 sm:w-40"
                 />
                 <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
-                  {isKn ? 'ಮೂರನೆಯದು • ಸಿದ್ಧ ಯಂತ್ರಗಳು' : '03 • SACRED YANTRAS'}
+                  {isKn ? '03 • ಸಿದ್ಧ ಯಂತ್ರಗಳು' : '03 • SACRED YANTRAS'}
                 </p>
                 <div className="mx-auto my-4 flex max-w-sm items-center gap-3 text-gold" aria-hidden="true">
                   <span className="h-px flex-1 bg-gold/60" />
@@ -286,14 +235,13 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 4. ನಾಲ್ಕನೆಯದು: ಆದ್ಯ ಡಿವೈನ್ ಸ್ಟಾರ್ (Adya Divine Store) */}
+      {/* 4. Adya Divine Store (Sacred Spiritual Articles) */}
       <section id="divine-store-section" className="py-6 md:py-8 bg-paper border-b border-line">
         <Container>
           <div
             ref={divineRef}
-            className={`transition-all duration-700 ${
-              isDivineVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
-            }`}
+            className={`transition-all duration-700 ${isDivineVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
+              }`}
           >
             <div className="mx-auto max-w-4xl border-2 border-maroon bg-cream-light p-1.5 shadow-sm">
               <div className="border border-gold px-5 py-8 text-center sm:px-10 md:py-10">
@@ -303,10 +251,12 @@ export default function HomePage() {
                 <img
                   src="/images/brand/adya-logo.jpeg"
                   alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  loading="lazy"
+                  decoding="async"
                   className="mx-auto my-3 h-24 w-36 object-contain sm:h-32 sm:w-48"
                 />
                 <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
-                  {isKn ? 'ನಾಲ್ಕನೆಯದು • ಪವಿತ್ರ ಧಾರ್ಮಿಕ ಪರಿಕರಗಳು' : '04 • SACRED SPIRITUAL ARTICLES'}
+                  {isKn ? '04 • ಪವಿತ್ರ ಧಾರ್ಮಿಕ ಪರಿಕರಗಳು' : '04 • SACRED SPIRITUAL ARTICLES'}
                 </p>
                 <div className="mx-auto my-4 flex max-w-sm items-center gap-3 text-gold" aria-hidden="true">
                   <span className="h-px flex-1 bg-gold/60" />
@@ -314,7 +264,7 @@ export default function HomePage() {
                   <span className="h-px flex-1 bg-gold/60" />
                 </div>
                 <h2 className="m-0 font-serif text-2xl sm:text-3xl font-semibold leading-snug text-maroon">
-                  {isKn ? 'ಆದ್ಯ ಡಿವೈನ್ ಸ್ಟಾರ್' : 'Adya Divine Store'}
+                  {isKn ? 'ಆದ್ಯ ಡಿವೈನ್ ಸ್ಟೋರ್' : 'Adya Divine Store'}
                 </h2>
                 <p className="mx-auto mb-6 mt-2 max-w-xl text-sm leading-relaxed text-muted">
                   {isKn
@@ -322,18 +272,23 @@ export default function HomePage() {
                     : 'Consecrated Rudraksha beads, pure Spatika quartz malas, certified Navaratnas, sacred energy bracelets, and genuine Karungali malas.'}
                 </p>
 
+                {/* Just show names on home like other blocks */}
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
                   {DIVINE_STORE_ITEMS.map((item) => (
-                    <a
+                    <Link
                       key={item.id}
-                      href={`${BUSINESS.whatsapp}?text=${encodeURIComponent(item.enquiryText)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      to={`/divine-store/${item.id}`}
                       className="grid min-h-[72px] place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-sm font-semibold leading-tight text-maroon transition-colors hover:bg-maroon hover:text-white sm:text-base"
                     >
                       {isKn ? item.title : item.enTitle}
-                    </a>
+                    </Link>
                   ))}
+                </div>
+
+                <div className="mt-6">
+                  <Button variant="primary" href="/divine-store">
+                    {isKn ? 'ಸಂಪೂರ್ಣ ಡಿವೈನ್ ಸ್ಟೋರ್ ವೀಕ್ಷಿಸಿ' : 'Explore Full Divine Store'} <span>→</span>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -341,14 +296,13 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 5. ಐದನೆಯದು: ನಮ್ಮಲ್ಲಿ ಸಿಗುವ ಇತರ ಸೌಲಭ್ಯಗಳ ಬಗ್ಗೆ */}
+      {/* 5. Expert Consultancy Services */}
       <section id="facilities-section" className="py-6 md:py-8 bg-cream-warm border-b border-line">
         <Container>
           <div
             ref={facilitiesRef}
-            className={`transition-all duration-700 ${
-              isFacilitiesVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
-            }`}
+            className={`transition-all duration-700 ${isFacilitiesVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
+              }`}
           >
             <div className="mx-auto max-w-4xl border-2 border-maroon bg-cream-light p-1.5 shadow-sm">
               <div className="border border-gold px-5 py-8 text-center sm:px-10 md:py-10">
@@ -358,10 +312,12 @@ export default function HomePage() {
                 <img
                   src="/images/brand/adya-logo.jpeg"
                   alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  loading="lazy"
+                  decoding="async"
                   className="mx-auto my-3 h-20 w-32 object-contain sm:h-24 sm:w-40"
                 />
                 <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
-                  {isKn ? 'ಐದನೆಯದು • ಸಮಗ್ರ ಸೌಲಭ್ಯಗಳು' : '05 • EXPERT CONSULTANCY SERVICES'}
+                  {isKn ? '05 • ಸಮಗ್ರ ಸೌಲಭ್ಯಗಳು' : '05 • EXPERT CONSULTANCY SERVICES'}
                 </p>
                 <div className="mx-auto my-4 flex max-w-sm items-center gap-3 text-gold" aria-hidden="true">
                   <span className="h-px flex-1 bg-gold/60" />
@@ -369,7 +325,7 @@ export default function HomePage() {
                   <span className="h-px flex-1 bg-gold/60" />
                 </div>
                 <h2 className="m-0 font-serif text-2xl font-semibold leading-snug text-maroon sm:text-3xl">
-                  {isKn ? 'ನಮ್ಮಲ್ಲಿ ಸಿಗುವ ಇತರ ಸೌಲಭ್ಯಗಳು' : 'Specialized Vedic Consultations'}
+                  {isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರದ ಇತರ ಸೌಲಭ್ಯಗಳು' : 'Specialized Vedic Consultations'}
                 </h2>
                 <p className="mx-auto mb-6 mt-2 max-w-xl text-sm leading-relaxed text-muted">
                   {isKn
@@ -398,37 +354,59 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 6. ಆರನೆಯದು: ನಮ್ಮ ತರಗತಿಗಳ ಬಗ್ಗೆ ವಿವರಣೆ (Classes & Courses) */}
+      {/* 6. Classes & Academic Courses */}
       <section id="classes-section" className="py-6 md:py-8 bg-paper border-b border-line">
         <Container>
           <div
             ref={classesRef}
-            className={`transition-all duration-700 ${
-              isClassesVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
-            }`}
+            className={`transition-all duration-700 ${isClassesVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
+              }`}
           >
-            <SectionHeading
-              kickerNumber="06"
-              kickerLabel={isKn ? 'ಆರನೆಯದು • ಜ್ಞಾನ ಬೋಧನೆ' : 'SIXTH • ACADEMIC COURSES'}
-              title={
-                <>
-                  {isKn ? 'ನಮ್ಮ ತರಗತಿಗಳ' : 'Study Cohorts &'}{' '}
-                  <em className="not-italic text-gold-light">
-                    {isKn ? 'ಸಂಪೂರ್ಣ ವಿವರಣೆ' : 'Class Offerings'}
-                  </em>
-                </>
-              }
-              subtitle={
-                isKn
-                  ? 'ಚಂದ್ರಶೇಖರ್ ಆದ್ಯ ಅವರಿಂದ ವೈದಿಕ ಜ್ಯೋತಿಷ್ಯ, ವಾಸ್ತು, ವೇದ, ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ಹಾಗೂ ಪ್ರಶ್ನ ಶಾಸ್ತ್ರಗಳ ವ್ಯವಸ್ಥಿತ ತರಗತಿಗಳು.'
-                  : 'Structured traditional instruction in Vedic Astrology, Vastu Shastra, Vedas, Numerology and Prashna Shastra.'
-              }
-            />
+            <div className="mx-auto max-w-4xl border-2 border-maroon bg-cream-light p-1.5 shadow-sm">
+              <div className="border border-gold px-5 py-8 text-center sm:px-10 md:py-10">
+                <p className="m-0 text-xs tracking-[0.3em] text-maroon" aria-hidden="true">
+                  ॥ ॐ ॥
+                </p>
+                <img
+                  src="/images/brand/adya-logo.jpeg"
+                  alt={isKn ? 'ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ' : 'Adya Jyothirvijnana Samshodhana Kendra'}
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto my-3 h-20 w-32 object-contain sm:h-24 sm:w-40"
+                />
+                <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+                  {isKn ? '06 • ಜ್ಞಾನ ಬೋಧನೆ' : '06 • ACADEMIC COURSES'}
+                </p>
+                <div className="mx-auto my-4 flex max-w-sm items-center gap-3 text-gold" aria-hidden="true">
+                  <span className="h-px flex-1 bg-gold/60" />
+                  <span className="text-sm">◆</span>
+                  <span className="h-px flex-1 bg-gold/60" />
+                </div>
+                <h2 className="m-0 font-serif text-2xl font-semibold leading-snug text-maroon sm:text-3xl">
+                  {isKn ? 'ನಮ್ಮ ತರಗತಿಗಳು ಮತ್ತು ಅಧ್ಯಯನ' : 'Classes & Traditional Study'}
+                </h2>
+                <p className="mx-auto mb-6 mt-2 max-w-xl text-sm leading-relaxed text-muted">
+                  {isKn
+                    ? 'ಚಂದ್ರಶೇಖರ್ ಆದ್ಯ ಅವರಿಂದ ವೈದಿಕ ಜ್ಯೋತಿಷ್ಯ, ವಾಸ್ತು, ವೇದ, ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ಹಾಗೂ ಪ್ರಶ್ನ ಶಾಸ್ತ್ರಗಳ ವ್ಯವಸ್ಥಿತ ತರಗತಿಗಳು.'
+                    : 'Structured traditional instruction in Vedic Astrology, Vastu Shastra, Vedas, Numerology and Prashna Shastra.'}
+                </p>
 
-            <div className="text-center">
-              <Button variant="primary" href="/classes">
-                {isKn ? 'ಸಂಪೂರ್ಣ ತರಗತಿಗಳ ಪುಟ ವೀಕ್ಷಿಸಿ' : 'View Full Classes Page'} <span>→</span>
-              </Button>
+                <div className="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  {t.classesPage.courses.map((course) => (
+                    <Link
+                      key={course.title}
+                      to="/classes"
+                      className="grid min-h-[72px] place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-sm font-semibold leading-tight text-maroon transition-colors hover:bg-maroon hover:text-white sm:text-base"
+                    >
+                      {course.title}
+                    </Link>
+                  ))}
+                </div>
+
+                <Button variant="primary" href="/classes">
+                  {isKn ? 'ಸಂಪೂರ್ಣ ತರಗತಿಗಳ ಪುಟ ವೀಕ್ಷಿಸಿ' : 'View Full Classes Page'} <span>→</span>
+                </Button>
+              </div>
             </div>
           </div>
         </Container>

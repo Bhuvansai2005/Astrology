@@ -12,8 +12,9 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { CategoryCard, Container, SectionKicker } from '../components/UI';
+import SEO from '../components/SEO';
 import { useCart, useLanguage } from '../hooks';
-import { CATALOG_ITEMS } from '../config';
+import { CATALOG_ITEMS } from '../categories';
 
 const ITEMS_PER_PAGE = 24;
 
@@ -167,6 +168,10 @@ export default function CataloguePage() {
 
   return (
     <div className="py-[60px] md:py-[90px] bg-paper min-h-screen">
+      <SEO
+        title={cp.heading || (isKn ? 'ಗ್ರಂಥ ಭಂಡಾರ' : 'Books Catalogue')}
+        description={cp.subheading}
+      />
       <Container>
         {/* Page Header */}
         <div ref={catalogueTopRef} className="mb-8">

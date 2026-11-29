@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { Button, Container, SectionKicker } from '../components/UI';
+import SEO from '../components/SEO';
 import { useLanguage } from '../hooks';
 import { BUSINESS } from '../config';
 import NotFoundPage from './NotFoundPage';
@@ -47,6 +48,7 @@ export default function ConsultancyServicePage() {
 
   return (
     <section className="bg-paper py-[72px] md:py-[105px]">
+      <SEO title={isKn ? service.title.kn : service.title.en} />
       <Container>
         <SectionKicker
           number="04"

@@ -162,7 +162,10 @@ export function CategoryCard({
         <img
           src={imageUrl}
           alt={title}
+          width="240"
+          height="320"
           loading="lazy"
+          decoding="async"
           onLoad={() => setIsImgLoaded(true)}
           onError={() => setIsImgLoaded(true)}
           className={`w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-105 ${

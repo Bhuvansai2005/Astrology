@@ -1,19 +1,153 @@
 <!DOCTYPE html>
 <html lang="kn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/jpeg" href="/images/brand/adya-logo.jpeg" />
+  <link rel="shortcut icon" href="/favicon.icon" />
+  <link rel="apple-touch-icon" href="/images/brand/adya-logo.jpeg" />
+  <meta name="description"
+    content="ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ ಹಾಗೂ ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ — ವೇದ, ಆಗಮ, ಜ್ಯೋತಿಷ್ಯ, ಪುರಾಣ, ಉಪನಿಷತ್, ತಂತ್ರ ಹಾಗೂ ಯಂತ್ರ ಶಾಸ್ತ್ರಗಳ ಪ್ರಮಾಣಿತ ಗ್ರಂಥಗಳು ಮತ್ತು ಶಾಸ್ತ್ರೋಕ್ತ ಸಮಾಲೋಚನೆ." />
+
+  <!-- Preload LCP Hero Image for Instant First Render -->
+  <link rel="preload" as="image"
+    href="https://images.unsplash.com/photo-1603366615917-1fa6dad5c4fa?auto=format&fit=crop&w=1200&q=75"
+    fetchpriority="high" />
+
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/jpeg" href="/images/brand/adya-logo.jpeg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#9c412e" />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/images/brand/adya-logo.jpeg" />
-    <meta name="description" content="ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ ಹಾಗೂ ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ — ವೇದ, ಆಗಮ, ಜ್ಯೋತಿಷ್ಯ, ಪುರಾಣ, ಉಪನಿಷತ್, ತಂತ್ರ ಹಾಗೂ ಯಂತ್ರ ಶಾಸ್ತ್ರಗಳ ಪ್ರಮಾಣಿತ ಗ್ರಂಥಗಳು ಮತ್ತು ಶಾಸ್ತ್ರೋಕ್ತ ಸಮಾಲೋಚನೆ." />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <title>ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ | Adya Pustaka Bhandara</title>
+    <meta name="description" content="ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ ಹಾಗೂ ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ — ವೇದ, ಆಗಮ, ಜ್ಯೋತಿಷ್ಯ, ವಾಸ್ತು, ಪುರಾಣ, ಉಪನಿಷತ್, ತಂತ್ರ-ಮಂತ್ರಗಳ ಅಧಿಕೃತ ಪುಸ್ತಕಗಳು ಹಾಗೂ ಶಾಸ್ತ್ರೋಕ್ತ ಸೇವೆಗಳು." />
+    <link rel="canonical" href="https://adyapustakabhandara.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adyapustakabhandara.com/" />
+    <meta property="og:title" content="ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ | Adya Pustaka Bhandara" />
+    <meta property="og:description" content="ವೇದ, ಆಗಮ, ಜ್ಯೋತಿಷ್ಯ, ವಾಸ್ತು, ಪುರಾಣ, ಉಪನಿಷತ್, ತಂತ್ರ ಹಾಗೂ ಯಂತ್ರ ಶಾಸ್ತ್ರಗಳ ಪ್ರಮಾಣಿತ ಗ್ರಂಥಗಳು ಮತ್ತು ಶಾಸ್ತ್ರೋಕ್ತ ಸಮಾಲೋಚನೆ." />
+    <meta property="og:image" content="https://adyapustakabhandara.com/images/brand/adya-logo.jpeg" />
+    <meta property="og:site_name" content="ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ | Adya Pustaka Bhandara" />
+    <meta property="og:locale" content="kn_IN" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://adyapustakabhandara.com/" />
+    <meta name="twitter:title" content="ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ | Adya Pustaka Bhandara" />
+    <meta name="twitter:description" content="ವೇದ, ಆಗಮ, ಜ್ಯೋತಿಷ್ಯ, ವಾಸ್ತು, ಪುರಾಣ, ಉಪನಿಷತ್, ತಂತ್ರ ಹಾಗೂ ಯಂತ್ರ ಶಾಸ್ತ್ರಗಳ ಪ್ರಮಾಣಿತ ಗ್ರಂಥಗಳು." />
+    <meta name="twitter:image" content="https://adyapustakabhandara.com/images/brand/adya-logo.jpeg" />
+
+    <!-- Preconnect Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
-    <title>ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ | Adya Pustaka Bhandara</title>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+
+    <!-- Preload Critical Logo -->
+    <link rel="preload" as="image" href="/images/brand/adya-logo.jpeg" />
+
+    <!-- Web Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap"
+      rel="stylesheet" />
+
+    <!-- JSON-LD Structured Data: BookStore / Organization / WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://adyapustakabhandara.com/#website",
+            "url": "https://adyapustakabhandara.com/",
+            "name": "ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ | Adya Pustaka Bhandara",
+            "description": "ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ ಹಾಗೂ ಆದ್ಯ ಜ್ಯೋತಿರ್ವಿಜ್ಞಾನ ಸಂಶೋಧನಾ ಕೇಂದ್ರ",
+            "inLanguage": ["kn", "en"],
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://adyapustakabhandara.com/books?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "BookStore",
+            "@id": "https://adyapustakabhandara.com/#store",
+            "name": "ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ (Adya Pustaka Bhandara)",
+            "alternateName": "Adya Jyothirvijnana Samshodhana Kendra",
+            "url": "https://adyapustakabhandara.com",
+            "logo": "https://adyapustakabhandara.com/images/brand/adya-logo.jpeg",
+            "image": "https://adyapustakabhandara.com/images/brand/adya-logo.jpeg",
+            "telephone": "+919164242099",
+            "priceRange": "₹₹",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Hosahalli Extension",
+              "addressLocality": "Mandya",
+              "addressRegion": "Karnataka",
+              "postalCode": "571401",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 12.4236252,
+              "longitude": 77.223731
+            },
+            "sameAs": [
+              "https://www.facebook.com/share/1Fz3ZG4Tus/",
+              "https://www.instagram.com/adyapustakabhandara02/",
+              "https://t.me/Adyapustakabhandara",
+              "https://chat.whatsapp.com/GfZFYQ2ngH5C454ItJoQlv"
+            ],
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "09:00",
+                "closes": "21:00"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+<!-- Google Fonts Preconnect and Non-Blocking Stylesheet Loading -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" />
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap"
+  media="print" onload="this.media='all'" />
+<noscript>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" />
+</noscript>
+<title>ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ | Adya Pustaka Bhandara</title>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>
