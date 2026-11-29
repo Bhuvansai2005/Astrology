@@ -57,7 +57,7 @@ export default function Footer() {
           <Link to="/services/other" className="block text-footer-link text-[12px] my-[9px] hover:text-white transition-colors duration-200">
             {t.nav.servicesDropdown.religious}
           </Link>
-          <Link to="/books" className="block text-footer-link text-[12px] my-[9px] hover:text-white transition-colors duration-200">
+          <Link to="/books?category=vedas-agamas" className="block text-footer-link text-[12px] my-[9px] hover:text-white transition-colors duration-200">
             {t.footer.vedasAgamasLink}
           </Link>
         </div>
@@ -75,7 +75,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-footer-link text-[12px] hover:text-[#25D366] transition-colors duration-200"
-              aria-label="WhatsApp"
+              aria-label="Contact us on WhatsApp"
             >
               <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#25D366]" />
               <span>{t.footer.whatsappLink}</span>
@@ -85,7 +85,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-footer-link text-[12px] hover:text-[#229ED9] transition-colors duration-200"
-              aria-label="Telegram"
+              aria-label="Join our Telegram channel"
             >
               <TelegramIcon className="w-4 h-4 shrink-0 text-[#229ED9]" />
               <span>{t.footer.telegramLink}</span>
@@ -95,7 +95,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-footer-link text-[12px] hover:text-[#1877F2] transition-colors duration-200"
-              aria-label="Facebook"
+              aria-label="Visit our Facebook page"
             >
               <FacebookIcon className="w-4 h-4 shrink-0 text-[#1877F2]" />
               <span>{t.footer.facebookLink}</span>
@@ -105,7 +105,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-footer-link text-[12px] hover:text-[#E4405F] transition-colors duration-200"
-              aria-label="Instagram"
+              aria-label="Follow us on Instagram"
             >
               <InstagramIcon className="w-4 h-4 shrink-0 text-[#E4405F]" />
               <span>{t.footer.instagramLink}</span>

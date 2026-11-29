@@ -60,17 +60,15 @@ export default function HomePage() {
         className="relative min-h-[650px] flex items-center overflow-hidden bg-maroon-dark"
       >
         <picture className="absolute inset-0 block h-full w-full">
-          <source media="(max-width: 700px)" srcSet={HERO_IMAGES.heroMobile} />
-          <source
-            media="(min-width: 701px) and (max-width: 1200px)"
-            srcSet={HERO_IMAGES.heroTablet}
-          />
+          <source media="(max-width: 700px)" srcSet={HERO_IMAGES.heroMobile} type="image/webp" />
           <img
             src={HERO_IMAGES.hero}
             alt=""
             aria-hidden="true"
             fetchPriority="high"
             decoding="async"
+            width="640"
+            height="650"
             className="h-full w-full object-cover object-center"
           />
         </picture>
@@ -83,7 +81,7 @@ export default function HomePage() {
           }}
         />
         <Container className="relative z-10">
-          <div className="relative text-white py-[70px] md:py-[82px] animate-reveal-up">
+          <div className="relative text-white py-[70px] md:py-[82px]">
             <p className="text-[10px] tracking-[0.2em] font-bold text-gold-light uppercase flex items-center gap-[10px] m-0">
               <span className="inline-block w-[34px] h-[1px] bg-current" aria-hidden="true" />
               {t.hero.eyebrow}
