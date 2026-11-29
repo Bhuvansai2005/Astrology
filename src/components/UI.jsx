@@ -24,10 +24,10 @@ export function Button({
   ...props
 }) {
   const baseStyles =
-    'inline-flex items-center gap-[17px] px-[21px] py-[14px] rounded-[2px] text-[11px] font-bold tracking-[0.04em] transition-all duration-250 cursor-pointer select-none';
-  const hoverLift = disabled ? 'opacity-45 cursor-not-allowed' : 'hover:-translate-y-[3px]';
+    'inline-flex items-center gap-[17px] px-[21px] py-[14px] rounded-[2px] text-[11px] font-bold tracking-[0.04em] transition-all duration-250 cursor-pointer select-none active:scale-[0.98]';
+  const hoverLift = disabled ? 'opacity-45 cursor-not-allowed' : 'hover:-translate-y-[3px] hover:shadow-md';
   const variants = {
-    primary: 'bg-saffron text-white hover:bg-saffron-hover',
+    primary: 'bg-saffron text-white hover:bg-saffron-hover shadow-xs',
     outline: 'border border-white/55 text-white hover:bg-white hover:text-maroon',
     light: 'bg-cream-light text-maroon hover:bg-cream',
     'outline-dark': 'border border-maroon text-maroon hover:bg-maroon hover:text-white',
@@ -147,7 +147,7 @@ export function CategoryCard({
   return (
     <article
       ref={ref}
-      className={`group bg-white border border-line rounded-xs flex flex-col justify-between transition-all duration-300 hover:border-gold hover:shadow-card-hover hover:-translate-y-1 overflow-hidden ${
+      className={`group bg-white border border-line rounded-xs flex flex-col justify-between transition-all duration-300 hover:border-gold hover:shadow-card-hover hover:-translate-y-1.5 overflow-hidden ${
         isVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-4'
       }`}
     >
@@ -170,7 +170,7 @@ export function CategoryCard({
           onLoad={() => setIsImgLoaded(true)}
           onError={() => setIsImgLoaded(true)}
           pictureClassName="absolute inset-0 block h-full w-full"
-          className={`w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-105 ${
+          className={`w-full h-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-108 ${
             isImgLoaded ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -288,12 +288,12 @@ export function CommunityCard({
   return (
     <article
       ref={ref}
-      className={`flex gap-[22px] p-5 md:p-[35px] bg-white border border-line transition-all duration-300 ${
+      className={`group flex gap-[22px] p-5 md:p-[35px] bg-white border border-line transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover hover:border-gold ${
         isVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
       }`}
     >
       <div
-        className={`shrink-0 w-12 h-12 rounded-full grid place-items-center ${
+        className={`shrink-0 w-12 h-12 rounded-full grid place-items-center transition-transform duration-300 group-hover:scale-110 ${
           iconStyles[variant] || iconStyles.whatsapp
         }`}
       >
@@ -326,7 +326,7 @@ export function VideoCard({ category, title, description, posterUrl, videoUrl })
   return (
     <article
       ref={ref}
-      className={`border border-line bg-paper overflow-hidden transition-all duration-300 ${
+      className={`group border border-line bg-paper overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover ${
         isVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
       }`}
     >
@@ -334,7 +334,7 @@ export function VideoCard({ category, title, description, posterUrl, videoUrl })
         controls
         preload="metadata"
         poster={posterUrl}
-        className="block w-full h-[190px] md:h-[230px] object-cover bg-maroon-dark"
+        className="block w-full h-[190px] md:h-[230px] object-cover bg-maroon-dark transition-transform duration-500 group-hover:scale-[1.01]"
       >
         <source src={videoUrl} type="video/mp4" />
         Your browser does not support HTML video.
@@ -364,8 +364,8 @@ export function BackToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Back to top"
-      className={`fixed right-6 bottom-24 w-[44px] h-[44px] border-0 bg-saffron hover:bg-saffron-hover active:scale-95 text-white text-[20px] transition-all duration-250 z-40 cursor-pointer flex items-center justify-center rounded-full shadow-[0_4px_16px_rgba(0,0,0,0.18)] ${
-        isVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+      className={`fixed right-6 bottom-24 w-[44px] h-[44px] border-0 bg-saffron hover:bg-saffron-hover hover:scale-110 active:scale-90 text-white text-[20px] transition-all duration-300 z-40 cursor-pointer flex items-center justify-center rounded-full shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:shadow-[0_6px_20px_rgba(191,99,44,0.35)] ${
+        isVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
       }`}
     >
       ↑

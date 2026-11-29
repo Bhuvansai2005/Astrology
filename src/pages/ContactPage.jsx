@@ -118,7 +118,7 @@ export default function ContactPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {/* Phone Call Card */}
-            <div className="flex flex-col justify-between border border-gold/70 bg-white p-5 shadow-xs transition-all hover:border-maroon hover:shadow-md">
+            <div className="flex flex-col justify-between border border-gold/70 bg-white p-5 shadow-xs transition-all duration-300 hover:border-maroon hover:shadow-card-hover hover:-translate-y-1">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-cream text-maroon text-lg border border-gold/40">
@@ -140,7 +140,7 @@ export default function ContactPage() {
               </div>
               <a
                 href={BUSINESS.phoneLinks[0]}
-                className="mt-4 inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroon-dark text-white px-3 py-2 text-xs font-bold rounded-xs transition-colors"
+                className="mt-4 inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroon-dark text-white px-3 py-2 text-xs font-bold rounded-xs transition-all duration-200 active:scale-95"
               >
                 <PhoneIcon className="w-3.5 h-3.5" />
                 <span>{isKn ? 'ಈಗಲೇ ಕರೆ ಮಾಡಿ' : 'Call Office'}</span>
@@ -149,7 +149,7 @@ export default function ContactPage() {
             </div>
 
             {/* WhatsApp Card */}
-            <div className="flex flex-col justify-between border border-gold/70 bg-white p-5 shadow-xs transition-all hover:border-maroon hover:shadow-md">
+            <div className="flex flex-col justify-between border border-gold/70 bg-white p-5 shadow-xs transition-all duration-300 hover:border-maroon hover:shadow-card-hover hover:-translate-y-1">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-green-50 text-green-600 text-lg border border-green-200">
@@ -173,7 +173,7 @@ export default function ContactPage() {
                 href={BUSINESS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center justify-center gap-2 bg-saffron hover:bg-saffron-dark text-white px-3 py-2 text-xs font-bold rounded-xs transition-colors"
+                className="mt-4 inline-flex items-center justify-center gap-2 bg-saffron hover:bg-saffron-dark text-white px-3 py-2 text-xs font-bold rounded-xs transition-all duration-200 active:scale-95"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>{isKn ? 'ವಾಟ್ಸಾಪ್ ಸಂದೇಶ' : 'Chat on WhatsApp'}</span>
@@ -182,7 +182,7 @@ export default function ContactPage() {
             </div>
 
             {/* Appointment Consultation Card */}
-            <div className="flex flex-col justify-between border border-gold/70 bg-white p-5 shadow-xs transition-all hover:border-maroon hover:shadow-md">
+            <div className="flex flex-col justify-between border border-gold/70 bg-white p-5 shadow-xs transition-all duration-300 hover:border-maroon hover:shadow-card-hover hover:-translate-y-1">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-cream text-maroon text-lg border border-gold/40 font-serif">
@@ -210,7 +210,7 @@ export default function ContactPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center justify-center gap-1.5 border border-maroon bg-white text-maroon hover:bg-maroon hover:text-white px-3 py-2 text-xs font-bold rounded-xs transition-colors"
+                className="mt-4 inline-flex items-center justify-center gap-1.5 border border-maroon bg-white text-maroon hover:bg-maroon hover:text-white px-3 py-2 text-xs font-bold rounded-xs transition-all duration-200 active:scale-95"
               >
                 <span>{isKn ? 'ಸಮಯ ಕಾಯ್ದಿರಿಸಿ' : 'Book Appointment'}</span>
                 <span>↗</span>
@@ -218,7 +218,7 @@ export default function ContactPage() {
             </div>
 
             {/* Telegram Channel Card */}
-            <div className="flex flex-col justify-between border border-gold/70 bg-white p-5 shadow-xs transition-all hover:border-maroon hover:shadow-md">
+            <div className="flex flex-col justify-between border border-gold/70 bg-white p-5 shadow-xs transition-all duration-300 hover:border-maroon hover:shadow-card-hover hover:-translate-y-1">
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-blue-50 text-blue-500 text-lg border border-blue-200">
@@ -242,7 +242,7 @@ export default function ContactPage() {
                 href={BUSINESS.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center justify-center gap-2 bg-[#229ED9] hover:bg-[#1b80b0] text-white px-3 py-2 text-xs font-bold rounded-xs transition-colors"
+                className="mt-4 inline-flex items-center justify-center gap-2 bg-[#229ED9] hover:bg-[#1b80b0] text-white px-3 py-2 text-xs font-bold rounded-xs transition-all duration-200 active:scale-95"
               >
                 <TelegramIcon className="w-4 h-4" />
                 <span>{isKn ? 'ಚಾನಲ್ ಸೇರಿ' : 'Join Telegram'}</span>

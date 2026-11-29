@@ -72,7 +72,7 @@ export default function ConsultancyServicePage() {
 
         <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {service.items.map((item, index) => (
-            <div key={item} className="flex items-start gap-3 border border-line bg-white p-5">
+            <div key={item} className="flex items-start gap-3 border border-line bg-white p-5 transition-all duration-200 hover:border-maroon hover:shadow-card-hover hover:-translate-y-0.5">
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cream text-maroon">
                 {index + 1}
               </span>
@@ -96,7 +96,7 @@ export default function ConsultancyServicePage() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-white/60 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-white hover:text-maroon"
+            className="border border-white/60 px-5 py-3 text-xs font-bold text-white transition-all duration-200 hover:bg-white hover:text-maroon active:scale-95"
           >
             {isKn ? 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ' : 'Enquire on WhatsApp'} <span>↗</span>
           </a>

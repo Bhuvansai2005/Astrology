@@ -119,7 +119,7 @@ export default function HomePage() {
         </Container>
 
         <div
-          className="absolute right-[4%] md:right-[9%] bottom-[7%] md:bottom-[8%] z-10 text-gold-ornament font-serif text-[100px] md:text-[180px] select-none pointer-events-none leading-none"
+          className="absolute right-[4%] md:right-[9%] bottom-[7%] md:bottom-[8%] z-10 text-gold-ornament font-serif text-[100px] md:text-[180px] select-none pointer-events-none leading-none animate-float"
           aria-hidden="true"
         >
           ॐ
@@ -175,7 +175,7 @@ export default function HomePage() {
                     <Link
                       key={tab.id}
                       to={`/services/rituals/${tab.id}`}
-                      className="grid min-h-12 place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-base font-semibold text-maroon transition-colors hover:bg-maroon hover:text-white"
+                      className="grid min-h-12 place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-base font-semibold text-maroon transition-all duration-200 hover:bg-maroon hover:text-white hover:-translate-y-0.5 hover:shadow-xs active:scale-[0.98]"
                     >
                       {tab.label}
                     </Link>
@@ -306,7 +306,7 @@ export default function HomePage() {
                     <Link
                       key={item.id}
                       to={`/divine-store/${item.id}`}
-                      className="grid min-h-[72px] place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-sm font-semibold leading-tight text-maroon transition-colors hover:bg-maroon hover:text-white sm:text-base"
+                      className="grid min-h-[72px] place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-sm font-semibold leading-tight text-maroon transition-all duration-200 hover:bg-maroon hover:text-white hover:-translate-y-1 hover:shadow-xs active:scale-[0.98] sm:text-base"
                     >
                       {isKn ? item.title : item.enTitle}
                     </Link>
@@ -368,9 +368,9 @@ export default function HomePage() {
                     <Link
                       key={facility.id}
                       to={`/services/consultations/${facility.id}`}
-                      className="group flex min-h-[96px] flex-col items-center justify-center border border-gold/70 bg-white/70 p-3 text-center transition-all duration-250 hover:bg-maroon hover:text-white"
+                      className="group flex min-h-[96px] flex-col items-center justify-center border border-gold/70 bg-white/70 p-3 text-center transition-all duration-250 hover:bg-maroon hover:text-white hover:-translate-y-1 hover:shadow-xs active:scale-[0.98]"
                     >
-                      <span className="text-xl text-gold transition-colors group-hover:text-gold-light" aria-hidden="true">
+                      <span className="text-xl text-gold transition-all duration-250 group-hover:text-gold-light group-hover:scale-110" aria-hidden="true">
                         {facility.icon}
                       </span>
                       <span className="mt-1 font-serif text-sm font-semibold text-maroon group-hover:text-white leading-tight">
@@ -430,7 +430,7 @@ export default function HomePage() {
                     <Link
                       key={course.title}
                       to="/classes"
-                      className="grid min-h-[72px] place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-sm font-semibold leading-tight text-maroon transition-colors hover:bg-maroon hover:text-white sm:text-base"
+                      className="grid min-h-[72px] place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-sm font-semibold leading-tight text-maroon transition-all duration-200 hover:bg-maroon hover:text-white hover:-translate-y-1 hover:shadow-xs active:scale-[0.98] sm:text-base"
                     >
                       {course.title}
                     </Link>

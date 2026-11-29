@@ -24,7 +24,7 @@ export default function ClassesPage() {
           {cp.courses.map((course, idx) => (
             <div
               key={course.title}
-              className="bg-white border border-line p-6 md:p-8 flex flex-col justify-between hover:shadow-card-hover transition-all duration-300 rounded-sm"
+              className="bg-white border border-line p-6 md:p-8 flex flex-col justify-between hover:shadow-card-hover hover:border-gold hover:-translate-y-1 transition-all duration-300 rounded-sm"
             >
               <div>
                 <small className="block text-xs tracking-wider text-gold font-bold uppercase mb-2">

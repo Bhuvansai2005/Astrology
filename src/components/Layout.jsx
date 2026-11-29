@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Header, { TopStrip } from './Header';
 import Footer from './Footer';
 import CartDrawer from './CartDrawer';
@@ -19,7 +19,7 @@ export function FloatingCartButton() {
       type="button"
       onClick={openCart}
       aria-label={t.nav.cart || 'Cart'}
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-maroon hover:bg-maroon-dark text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-[0_6px_22px_rgba(49,17,17,0.4)] border-2 border-gold/70 cursor-pointer active:scale-95 transition-all duration-200 group"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-maroon hover:bg-maroon-dark text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-[0_6px_22px_rgba(49,17,17,0.4)] hover:shadow-[0_10px_30px_rgba(49,17,17,0.6)] hover:-translate-y-0.5 border-2 border-gold/70 cursor-pointer active:scale-95 transition-all duration-300 group"
     >
       <div className="relative flex items-center justify-center">
         <svg
@@ -32,7 +32,7 @@ export function FloatingCartButton() {
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="group-hover:scale-110 transition-transform"
+          className="group-hover:scale-110 transition-transform duration-300"
         >
           <circle cx="8" cy="21" r="1" />
           <circle cx="19" cy="21" r="1" />
@@ -40,7 +40,10 @@ export function FloatingCartButton() {
         </svg>
 
         {totalItems > 0 && (
-          <span className="absolute -top-2.5 -right-3 min-w-[20px] h-[20px] px-1 rounded-full bg-saffron text-white text-[11px] font-bold flex items-center justify-center shadow-xs">
+          <span
+            key={totalItems}
+            className="absolute -top-2.5 -right-3 min-w-[20px] h-[20px] px-1 rounded-full bg-saffron text-white text-[11px] font-bold flex items-center justify-center shadow-xs animate-scale-in"
+          >
             {totalItems}
           </span>
         )}
@@ -58,9 +61,24 @@ export function FloatingCartButton() {
   );
 }
 
+export function TopProgressBar() {
+  const location = useLocation();
+
+  return (
+    <div
+      key={location.pathname}
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 z-[9999] h-[2.5px] bg-gradient-to-r from-gold via-saffron to-maroon animate-route-progress pointer-events-none"
+    />
+  );
+}
+
 export default function Layout() {
+  const location = useLocation();
+
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink font-sans">
+      <TopProgressBar />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-maroon focus:text-white focus:font-semibold focus:shadow-xl focus:border-2 focus:border-gold focus:rounded-sm focus:outline-none"
@@ -71,7 +89,9 @@ export default function Layout() {
       <TopStrip />
       <Header />
       <main id="main-content" tabIndex="-1" className="flex-1 focus:outline-none">
-        <Outlet />
+        <div key={location.pathname} className="animate-page-enter">
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <CartDrawer />

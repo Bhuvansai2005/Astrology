@@ -74,20 +74,20 @@ export function LanguageProvider({ children }) {
       {children}
       {showLanguagePrompt && (
         <div
-          className="fixed inset-0 z-[100] grid place-items-center bg-[#28120f]/70 px-4 backdrop-blur-sm transition-all"
+          className="fixed inset-0 z-[100] grid place-items-center bg-[#28120f]/70 px-4 backdrop-blur-sm animate-fade-in"
           role="dialog"
           aria-modal="true"
           aria-labelledby="language-selection-title"
           onClick={closeLanguageModal}
         >
           <div
-            className="relative w-full max-w-sm border border-[#ded5c3] bg-white p-7 text-center shadow-[0_24px_70px_rgba(31,14,10,0.28)] md:p-9 animate-in fade-in zoom-in-95 duration-150"
+            className="relative w-full max-w-sm border border-[#ded5c3] bg-white p-7 text-center shadow-[0_24px_70px_rgba(31,14,10,0.28)] md:p-9 animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={closeLanguageModal}
-              className="absolute top-3 right-3 text-[#756a60] hover:text-[#591d1b] text-lg font-bold p-1 leading-none cursor-pointer"
+              className="absolute top-3 right-3 text-[#756a60] hover:text-[#591d1b] hover:scale-110 active:scale-90 text-lg font-bold p-1 leading-none cursor-pointer transition-transform"
               aria-label="Close language selection"
             >
               ✕
@@ -111,7 +111,7 @@ export function LanguageProvider({ children }) {
               <button
                 type="button"
                 onClick={() => selectLanguage('en')}
-                className={`border border-[#591d1b] px-4 py-3 text-sm font-bold transition-colors cursor-pointer ${
+                className={`border border-[#591d1b] px-4 py-3 text-sm font-bold transition-all duration-200 active:scale-95 cursor-pointer ${
                   lang === 'en'
                     ? 'bg-[#591d1b] text-white shadow-sm'
                     : 'bg-white text-[#591d1b] hover:bg-[#591d1b]/10'
@@ -122,7 +122,7 @@ export function LanguageProvider({ children }) {
               <button
                 type="button"
                 onClick={() => selectLanguage('kn')}
-                className={`border border-[#591d1b] px-4 py-3 text-sm font-bold transition-colors cursor-pointer ${
+                className={`border border-[#591d1b] px-4 py-3 text-sm font-bold transition-all duration-200 active:scale-95 cursor-pointer ${
                   lang === 'kn'
                     ? 'bg-[#591d1b] text-white shadow-sm'
                     : 'bg-white text-[#591d1b] hover:bg-[#591d1b]/10'

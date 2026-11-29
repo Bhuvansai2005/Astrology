@@ -46,7 +46,7 @@ function ScrollToTopOnRouteChange() {
 function RouteLoadingFallback() {
   return (
     <div
-      className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-paper"
+      className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-paper animate-fade-in"
       role="status"
       aria-live="polite"
     >

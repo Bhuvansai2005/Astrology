@@ -23,7 +23,7 @@ export default function AnnouncementsPage() {
           {ap.items.map((a) => (
             <article
               key={a.id}
-              className="bg-white border border-line p-6 md:p-8 hover:shadow-card-hover transition-all duration-300"
+              className="bg-white border border-line p-6 md:p-8 hover:shadow-card-hover hover:border-gold hover:-translate-y-1 transition-all duration-300"
             >
               <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
                 <span className="inline-block px-2.5 py-0.5 bg-cream border border-gold text-maroon text-[10px] font-bold tracking-wider uppercase">

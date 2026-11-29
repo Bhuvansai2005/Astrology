@@ -64,7 +64,7 @@ export default function YantrasPage() {
           {YANTRAS.map((yantra, index) => (
             <article
               key={yantra.enName}
-              className="flex flex-col justify-between rounded border border-line bg-white p-5 transition-shadow hover:shadow-card-hover md:p-6"
+              className="flex flex-col justify-between rounded border border-line bg-white p-5 transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 hover:border-gold md:p-6"
             >
               <div>
                 <div className="mb-2 flex items-start justify-between gap-2">
@@ -89,7 +89,7 @@ export default function YantrasPage() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 rounded bg-maroon px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-maroon-dark"
+                  className="flex items-center gap-1.5 rounded bg-maroon px-3 py-1.5 text-xs font-bold text-white transition-all duration-200 hover:bg-maroon-dark active:scale-95"
                 >
                   {isKn ? 'ವಿಚಾರಿಸಿ' : 'Enquire'} <span>↗</span>
                 </a>

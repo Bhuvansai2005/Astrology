@@ -57,9 +57,9 @@ export default function DivineStorePage() {
                 key={item.id}
                 to={`/divine-store/${item.id}`}
                 aria-current={isActive ? 'page' : undefined}
-                className={`grid min-h-12 place-items-center border px-3 py-2 text-center font-serif text-sm font-semibold transition-colors sm:text-base ${isActive
+                className={`grid min-h-12 place-items-center border px-3 py-2 text-center font-serif text-sm font-semibold transition-all duration-200 active:scale-[0.98] sm:text-base ${isActive
                   ? 'border-maroon bg-maroon text-white shadow-sm'
-                  : 'border-gold/70 bg-white/70 text-maroon hover:bg-gold/15'
+                  : 'border-gold/70 bg-white/70 text-maroon hover:bg-maroon hover:text-white hover:-translate-y-0.5'
                   }`}
               >
                 {isKn ? item.title : item.enTitle}
@@ -151,7 +151,7 @@ export default function DivineStorePage() {
                     return (
                       <div
                         key={s.size}
-                        className="border border-gold/70 bg-white p-4 flex flex-col justify-between text-center hover:border-maroon hover:shadow-md transition-all"
+                        className="border border-gold/70 bg-white p-4 flex flex-col justify-between text-center hover:border-maroon hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
                       >
                         <div>
                           <span className="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted bg-cream-warm border border-gold/30 mb-2">
@@ -289,7 +289,7 @@ export default function DivineStorePage() {
                         href={`${BUSINESS.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex flex-col justify-between border border-gold/50 bg-white p-3 hover:border-maroon hover:bg-cream-warm transition-all"
+                        className="group flex flex-col justify-between border border-gold/50 bg-white p-3 hover:border-maroon hover:bg-cream-warm hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 active:scale-[0.98]"
                       >
                         <div>
                           <span className="text-[9px] font-bold text-gold uppercase tracking-wider block">

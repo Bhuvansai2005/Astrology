@@ -96,10 +96,10 @@ export default function RitualServicesPage() {
               key={tab.id}
               to={`/services/rituals/${tab.id}`}
               aria-current={type === tab.id ? 'page' : undefined}
-              className={`grid min-h-12 place-items-center border px-3 py-2 font-serif text-base font-semibold transition-colors ${
+              className={`grid min-h-12 place-items-center border px-3 py-2 font-serif text-base font-semibold transition-all duration-200 active:scale-[0.98] ${
                 type === tab.id
-                  ? 'border-maroon bg-maroon text-white'
-                  : 'border-gold/70 bg-white/70 text-maroon hover:bg-gold/15'
+                  ? 'border-maroon bg-maroon text-white shadow-xs'
+                  : 'border-gold/70 bg-white/70 text-maroon hover:bg-maroon hover:text-white hover:-translate-y-0.5'
               }`}
             >
               {isKn ? tab.kn : tab.en}
@@ -120,7 +120,7 @@ export default function RitualServicesPage() {
           {ritual.services.map((service, index) => (
             <div
               key={service}
-              className="flex items-center justify-between gap-3 rounded border border-gold/20 bg-cream p-3.5 transition-colors hover:border-maroon/50"
+              className="flex items-center justify-between gap-3 rounded border border-gold/20 bg-cream p-3.5 transition-all duration-200 hover:border-maroon hover:shadow-xs hover:-translate-y-0.5"
             >
               <div className="flex items-center gap-2.5">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-maroon/10 text-xs font-bold text-maroon">

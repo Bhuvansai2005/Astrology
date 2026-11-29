@@ -113,19 +113,31 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="lg:hidden bg-transparent border-0 p-2 cursor-pointer shrink-0 text-maroon ml-auto"
+          className="lg:hidden bg-transparent border-0 p-2 cursor-pointer shrink-0 text-maroon ml-auto relative w-10 h-10 flex flex-col items-center justify-center gap-1.5 focus-visible:outline-none"
           aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={isOpen}
         >
-          <span className="block w-6 h-[2px] bg-maroon my-[5px] transition-all" />
-          <span className="block w-6 h-[2px] bg-maroon my-[5px] transition-all" />
-          <span className="block w-6 h-[2px] bg-maroon my-[5px] transition-all" />
+          <span
+            className={`block w-6 h-[2px] bg-maroon rounded-full transition-all duration-300 ease-in-out ${
+              isOpen ? 'rotate-45 translate-y-[8px]' : ''
+            }`}
+          />
+          <span
+            className={`block w-6 h-[2px] bg-maroon rounded-full transition-all duration-200 ease-in-out ${
+              isOpen ? 'opacity-0 scale-x-0' : 'opacity-100'
+            }`}
+          />
+          <span
+            className={`block w-6 h-[2px] bg-maroon rounded-full transition-all duration-300 ease-in-out ${
+              isOpen ? '-rotate-45 -translate-y-[8px]' : ''
+            }`}
+          />
         </button>
 
         <nav
           aria-label="Main navigation"
           className={`
-            ${isOpen ? 'flex' : 'hidden'} lg:flex
+            ${isOpen ? 'flex max-lg:animate-slide-in-down' : 'hidden'} lg:flex
             max-lg:absolute max-lg:top-[70px] max-lg:left-0 max-lg:right-0
             max-lg:p-5 max-lg:bg-paper max-lg:border-b max-lg:border-line
             max-lg:flex-col max-lg:items-stretch max-lg:gap-1 max-lg:shadow-[0_10px_20px_rgba(0,0,0,0.08)]
@@ -146,16 +158,23 @@ export default function Header() {
                     onClick={() => setServicesOpen((prev) => !prev)}
                     aria-expanded={servicesOpen}
                     aria-haspopup="true"
-                    className="flex items-center gap-1 py-1 text-ink hover:text-saffron transition-colors cursor-pointer font-semibold text-[12px] xl:text-[13px] whitespace-nowrap"
+                    className="flex items-center gap-1 py-1 text-ink hover:text-saffron transition-colors cursor-pointer font-semibold text-[12px] xl:text-[13px] whitespace-nowrap group-hover:text-saffron"
                   >
-                    {item.label} <span className="text-[10px]">▾</span>
+                    <span>{item.label}</span>
+                    <span
+                      className={`text-[10px] transition-transform duration-200 inline-block ${
+                        servicesOpen ? 'rotate-180 text-saffron' : 'group-hover:translate-y-0.5'
+                      }`}
+                    >
+                      ▾
+                    </span>
                   </button>
 
                   <div
                     className={`
-                      ${servicesOpen ? 'block' : 'hidden'} lg:group-hover:block
-                      lg:absolute lg:top-full lg:left-0 lg:w-60 lg:bg-white lg:border lg:border-line lg:shadow-md lg:py-2
-                      max-lg:pl-4 max-lg:mt-1 max-lg:space-y-1 z-50
+                      ${servicesOpen ? 'block animate-slide-in-down' : 'hidden'} lg:group-hover:block
+                      lg:absolute lg:top-full lg:left-0 lg:w-60 lg:bg-white lg:border lg:border-line lg:shadow-lg lg:py-2
+                      max-lg:pl-4 max-lg:mt-1 max-lg:space-y-1 z-50 rounded-xs transition-all duration-200
                     `}
                   >
                     {item.children.map((sub) => (
@@ -166,7 +185,7 @@ export default function Header() {
                           setIsOpen(false);
                           setServicesOpen(false);
                         }}
-                        className="block px-4 py-2.5 text-xs text-ink hover:text-saffron hover:bg-cream transition-colors whitespace-nowrap"
+                        className="block px-4 py-2.5 text-xs text-ink hover:text-saffron hover:bg-cream transition-all duration-150 hover:pl-5 whitespace-nowrap"
                       >
                         {sub.label}
                       </Link>
@@ -181,12 +200,19 @@ export default function Header() {
                 key={item.label}
                 to={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`py-3 lg:py-0 whitespace-nowrap shrink-0 transition-colors duration-250 ${location.pathname === item.href
+                className={`relative py-3 lg:py-1 whitespace-nowrap shrink-0 transition-colors duration-200 group ${
+                  location.pathname === item.href
                     ? 'text-saffron font-bold'
                     : 'text-ink hover:text-saffron'
-                  }`}
+                }`}
               >
                 {item.label}
+                <span
+                  className={`hidden lg:block absolute bottom-0 left-0 h-[2px] bg-saffron transition-all duration-300 ${
+                    location.pathname === item.href ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
+                  aria-hidden="true"
+                />
               </Link>
             );
           })}

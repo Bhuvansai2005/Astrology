@@ -338,7 +338,7 @@ export default function CataloguePage() {
 
           {/* Expandable Category Filter Drawer */}
           {isFilterDrawerOpen && (
-            <div className="pt-4 border-t border-line/70 animate-fadeIn">
+            <div className="pt-4 border-t border-line/70 animate-fade-in">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-gold">
                   {isKn ? 'ಎಲ್ಲಾ ವಿಭಾಗಗಳಿಂದ ಆಯ್ಕೆಮಾಡಿ' : 'Browse All Categories'}
