@@ -1,13 +1,29 @@
 {
   "name": "adya-pustaka-bhandara",
-  "version": "2.0.0",
-  "description": "Adya Pustaka Bhandara & Adya Jyothirvijnana Samshodhana Kendra Application",
   "private": true,
+  "version": "2.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "npm --prefix client run dev",
-    "build": "npm --prefix client run build",
-    "lint": "npm --prefix client run lint",
-    "preview": "npm --prefix client run preview",
-    "install:client": "npm --prefix client install"
+    "dev": "vite --host",
+    "build": "node scripts/generate-sitemap.mjs && vite build",
+    "lint": "oxlint",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "lucide-react": "^1.72.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.6"
   }
 }
