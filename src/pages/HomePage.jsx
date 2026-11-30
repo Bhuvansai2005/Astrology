@@ -165,20 +165,31 @@ export default function HomePage() {
                     ? 'ಗೃಹ, ದೇವಾಲಯ ಹಾಗೂ ಕಚೇರಿಗಳಲ್ಲಿ ಶಾಸ್ತ್ರೋಕ್ತವಾಗಿ, ಶ್ರದ್ಧಾಭಕ್ತಿಯಿಂದ ನೆರವೇರಿಸಲಾಗುತ್ತದೆ.'
                     : 'Traditional ceremonies conducted with devotion in homes, temples, and workplaces.'}
                 </p>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
                   {[
                     { id: 'pooja', label: isKn ? 'ಪೂಜೆ' : 'Pooja' },
                     { id: 'homa', label: isKn ? 'ಹೋಮ' : 'Homa' },
                     { id: 'parayana', label: isKn ? 'ಪಾರಾಯಣ' : 'Parayana' },
                     { id: 'shanti', label: isKn ? 'ಶಾಂತಿ' : 'Shanti' },
+                    { id: 'alankara', label: isKn ? 'ಅಲಂಕಾರ' : 'Alankara' },
                   ].map((tab) => (
-                    <Link
-                      key={tab.id}
-                      to={`/services/rituals/${tab.id}`}
-                      className="grid min-h-12 place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-base font-semibold text-maroon transition-all duration-200 hover:bg-maroon hover:text-white hover:-translate-y-0.5 hover:shadow-xs active:scale-[0.98]"
-                    >
-                      {tab.label}
-                    </Link>
+                    tab.id === 'alankara' ? (
+                      <Link
+                        key={tab.id}
+                        to="/alankara"
+                        className="grid min-h-12 place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-base font-semibold text-maroon transition-all duration-200 hover:bg-maroon hover:text-white hover:-translate-y-0.5 hover:shadow-xs active:scale-[0.98]"
+                      >
+                        {tab.label}
+                      </Link>
+                    ) : (
+                      <Link
+                        key={tab.id}
+                        to={`/services/rituals/${tab.id}`}
+                        className="grid min-h-12 place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-base font-semibold text-maroon transition-all duration-200 hover:bg-maroon hover:text-white hover:-translate-y-0.5 hover:shadow-xs active:scale-[0.98]"
+                      >
+                        {tab.label}
+                      </Link>
+                    )
                   ))}
                 </div>
               </div>

@@ -245,59 +245,259 @@ export const en = {
             "searchPlaceholder": "Search by title, subject, or keyword...",
             "emptyState": "No books found matching your criteria. New catalogue will be updated soon.",
             "filters": [
-                  {
-                        "id": "all",
-                        "label": "All Categories"
-                  },
-                  {
-                        "id": "astrology",
-                        "label": "Astrology Books"
-                  },
-                  {
-                        "id": "vastu",
-                        "label": "Vastu Shastra"
-                  },
-                  {
-                        "id": "prashna",
-                        "label": "Prashna Shastra"
-                  },
-                  {
-                        "id": "numerology",
-                        "label": "Numerology"
-                  },
-                  {
-                        "id": "tantra-mantra",
-                        "label": "Yantra Mantra Tantra"
-                  },
-                  {
-                        "id": "remedies-shanti",
-                        "label": "Remedies & Shanti"
-                  },
-                  {
-                        "id": "vedas-agamas",
-                        "label": "Vedas & Agamas"
-                  },
-                  {
-                        "id": "pooja-homa",
-                        "label": "Pooja, Homa & Samskara"
-                  },
-                  {
-                        "id": "puranas-upanishads",
-                        "label": "Puranas, Upanishads & Stotras"
-                  },
-                  {
-                        "id": "yoga-ayurveda",
-                        "label": "Yoga, Ayurveda & Spirituality"
-                  },
-                  {
-                        "id": "dharmashastra",
-                        "label": "Dharmashastra & Literature"
-                  },
-                  {
-                        "id": "sacred-articles",
-                        "label": "Sacred Articles & Malas"
-                  }
-            ]
+          {
+              "id": "all",
+              "label": "All Categories"
+          },
+          {
+              "id": "puranas",
+              "label": "Puranas"
+          },
+          {
+              "id": "adhyatma",
+              "label": "Spiritual Books"
+          },
+          {
+              "id": "vedavyasacharya",
+              "label": "Chaturvedi V. Vedavyasacharya"
+          },
+          {
+              "id": "uttaradi-matha",
+              "label": "Uttaradi Matha"
+          },
+          {
+              "id": "sahitya-prakashana",
+              "label": "Sahitya Prakashana"
+          },
+          {
+              "id": "vidya-ganapathi-prakashana",
+              "label": "Sri Vidya Ganapathi Prakashana"
+          },
+          {
+              "id": "ramakrishna-ashrama",
+              "label": "Sri Ramakrishna Ashrama"
+          },
+          {
+              "id": "omkara-prakashana",
+              "label": "Omkara Prakashana"
+          },
+          {
+              "id": "srinidhi-books",
+              "label": "Srinidhi Publications"
+          },
+          {
+              "id": "pracheta-book-house",
+              "label": "Pracheta Book House"
+          },
+          {
+              "id": "ayodhya-prakashana",
+              "label": "Ayodhya Prakashana"
+          },
+          {
+              "id": "sanatana-dharma",
+              "label": "Sanatana Dharma & Traditions"
+          },
+          {
+              "id": "madhwa-grantha-prakashana",
+              "label": "Sri Madhwa Grantha Prakashana"
+          },
+          {
+              "id": "nirantara-prakashana",
+              "label": "Nirantara Prakashana"
+          },
+          {
+              "id": "astrology",
+              "label": "Astrology Books"
+          },
+          {
+              "id": "samaja-pustakalaya",
+              "label": "Samaja Pustakalaya Dharwad"
+          },
+          {
+              "id": "santhoshkumar-mehendale",
+              "label": "Santhoshkumar Mehendale"
+          },
+          {
+              "id": "gita-press",
+              "label": "Gita Press Gorakhpur"
+          },
+          {
+              "id": "sarvajnacharya-trust",
+              "label": "Sri Sarvajnacharya Seva Trust"
+          },
+          {
+              "id": "ashtanga-yoga",
+              "label": "Ashtanga Yoga Vijnana Mandira"
+          },
+          {
+              "id": "ankitha-prakashana",
+              "label": "Ankitha Prakashana"
+          },
+          {
+              "id": "ananta-prakashana",
+              "label": "Ananta Prakashana"
+          },
+          {
+              "id": "chinmaya-prakashana",
+              "label": "Chinmaya Prakashana"
+          },
+          {
+              "id": "sri-pustakam",
+              "label": "Sri Pustakam"
+          },
+          {
+              "id": "ramayana-mahabharata",
+              "label": "Ramayana & Mahabharata"
+          },
+          {
+              "id": "janapada-university",
+              "label": "Karnataka Folklore University"
+          },
+          {
+              "id": "hbh-books",
+              "label": "HBH Books"
+          },
+          {
+              "id": "vedas",
+              "label": "Veda Books"
+          },
+          {
+              "id": "sakshi-trust",
+              "label": "Sakshi Seva Trust"
+          },
+          {
+              "id": "sahana-publication",
+              "label": "Sahana Publication"
+          },
+          {
+              "id": "temple-inscriptions",
+              "label": "Temple & Inscription Books"
+          },
+          {
+              "id": "shadja",
+              "label": "Shadja"
+          },
+          {
+              "id": "tukaram-jadhav",
+              "label": "Tukaram Jadhav"
+          },
+          {
+              "id": "rishis",
+              "label": "Books on Rishis"
+          },
+          {
+              "id": "yaji-prakashana",
+              "label": "Yaji Prakashana"
+          },
+          {
+              "id": "chhatrapati-shivaji",
+              "label": "Chhatrapati Shivaji"
+          },
+          {
+              "id": "iskcon",
+              "label": "ISKCON"
+          },
+          {
+              "id": "sapna-book-house",
+              "label": "Sapna Book House"
+          },
+          {
+              "id": "childrens-spiritual",
+              "label": "Children's Spiritual Books"
+          },
+          {
+              "id": "bhagavad-gita",
+              "label": "Bhagavad Gita"
+          },
+          {
+              "id": "sri-krishna",
+              "label": "Books on Sri Krishna"
+          },
+          {
+              "id": "osho",
+              "label": "Osho"
+          },
+          {
+              "id": "vyasanakere-prabhanjanacharya",
+              "label": "Dr. Vyasanakere Prabhanjanacharya"
+          },
+          {
+              "id": "vasantha-prakashana",
+              "label": "Vasantha Prakashana"
+          },
+          {
+              "id": "pandit-aradhya",
+              "label": "Pandit Aradhya"
+          },
+          {
+              "id": "om-mall",
+              "label": "Om Mall"
+          },
+          {
+              "id": "sonda-matha",
+              "label": "Sonda Matha"
+          },
+          {
+              "id": "upasana-prakashana",
+              "label": "Upasana Prakashana"
+          },
+          {
+              "id": "kamadhenu-prakashana",
+              "label": "Kamadhenu Prakashana"
+          },
+          {
+              "id": "devi-books",
+              "label": "Devi Books"
+          },
+          {
+              "id": "bhagavata",
+              "label": "Bhagavata Books"
+          },
+          {
+              "id": "siddheshwara-swami",
+              "label": "Siddheshwara Swami Books"
+          },
+          {
+              "id": "bharata-samskruti",
+              "label": "Bharata Samskruti Prakashana"
+          },
+          {
+              "id": "vishnu-sahasranama",
+              "label": "Sri Vishnu Sahasranama Books"
+          },
+          {
+              "id": "vidyapeetha",
+              "label": "Vidyapeetha"
+          },
+          {
+              "id": "kaustubha",
+              "label": "Kaustubha"
+          },
+          {
+              "id": "saraswati-ratnakara",
+              "label": "Saraswati Ratnakara"
+          },
+          {
+              "id": "bannanje-govindacharya",
+              "label": "Dr. Sri Bannanje Govindacharya"
+          },
+          {
+              "id": "sahityaloka",
+              "label": "Sahityaloka"
+          },
+          {
+              "id": "tantra-mantra",
+              "label": "Yantra, Mantra & Tantra"
+          },
+          {
+              "id": "other-books",
+              "label": "Other Spiritual Books"
+          },
+          {
+              "id": "sacred-articles",
+              "label": "Sacred Articles & Malas"
+          }
+      ]
       },
       "bookDetailsPage": {
             "home": "Home",

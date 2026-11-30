@@ -12,19 +12,54 @@ export default function BookDetailsPage() {
   const { t, lang } = useLanguage();
   const dp = t.bookDetailsPage;
 
+  const isKn = lang === 'kn';
   const bookFromConfig = CATALOG_ITEMS.find((b) => b.id === slug);
   const book = dp?.books?.[slug] || (bookFromConfig ? {
     title: bookFromConfig.title,
     sanskrit: bookFromConfig.sanskritLabel || 'ಗ್ರಂಥ',
-    author: 'ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ',
-    description: bookFromConfig.description || `${bookFromConfig.title} - ಅಧಿಕೃತ ಪ್ರಕಾಶನ.`,
+    author: isKn ? 'ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ' : 'Adya Pustaka Bhandara',
+    description:
+      bookFromConfig.description ||
+      (isKn
+        ? `${bookFromConfig.title} - ಅಧಿಕೃತ ಪ್ರಕಾಶನ.`
+        : `${bookFromConfig.englishTitle || bookFromConfig.title} — Authentic publication from Adya Pustaka Bhandara.`),
     price: bookFromConfig.price,
-    language: 'ಕನ್ನಡ',
-    type: bookFromConfig.category === 'sacred-articles' ? 'ಪವಿತ್ರ ಪರಿಕರ' : 'ಮುದ್ರಿತ ಆವೃತ್ತಿ',
-    availability: 'ಲಭ್ಯವಿದೆ',
+    language: isKn ? 'ಕನ್ನಡ' : 'Kannada',
+    type:
+      bookFromConfig.category === 'sacred-articles'
+        ? isKn ? 'ಪವಿತ್ರ ಪರಿಕರ' : 'Sacred Article'
+        : isKn ? 'ಮುದ್ರಿತ ಆವೃತ್ತಿ' : 'Print Edition',
+    availability: isKn ? 'ಲಭ್ಯವಿದೆ' : 'In Stock',
   } : null);
 
+  if (!book) {
+    return (
+      <div className="py-[72px] md:py-[105px] bg-paper">
+        <SEO title={isKn ? 'ಗ್ರಂಥ ಲಭ್ಯವಿಲ್ಲ' : 'Book Not Found'} />
+        <Container>
+          <div className="text-center py-16 px-6 bg-white border border-line max-w-lg mx-auto">
+            <h1 className="font-serif font-medium text-2xl md:text-3xl text-maroon mb-3">
+              {isKn ? 'ಗ್ರಂಥ ಲಭ್ಯವಿಲ್ಲ' : 'Book Not Found'}
+            </h1>
+            <p className="text-muted text-sm mb-6 leading-relaxed">
+              {isKn
+                ? 'ನೀವು ಹುಡುಕುತ್ತಿರುವ ಗ್ರಂಥವು ಪ್ರಸ್ತುತ ಲಭ್ಯವಿಲ್ಲ ಅಥವಾ ಪುಸ್ತಕ ಭಂಡಾರವನ್ನು ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ.'
+                : 'The requested book is currently not in the catalogue or the catalogue is being updated.'}
+            </p>
+            <Button variant="primary" href="/books">
+              {dp?.backBtn || (isKn ? 'ಪುಸ್ತಕ ಭಂಡಾರಕ್ಕೆ ಹಿಂತಿರುಗಿ' : 'Back to Catalogue')}
+            </Button>
+          </div>
+        </Container>
+      </div>
+    );
+  }
+
   const imageUrl = CATEGORY_IMAGES[slug] || bookFromConfig?.imageUrl || '';
+  const canonicalBookId = bookFromConfig
+    ? CATALOG_ITEMS.find((b) => (b.title || '').trim() === (bookFromConfig.title || '').trim())?.id || slug
+    : slug;
+  const canonicalUrl = `https://adyaastrology.in/books/${encodeURIComponent(canonicalBookId)}`;
   const seoTitle =
     lang === 'en' && bookFromConfig?.englishTitle
       ? bookFromConfig.englishTitle
@@ -35,29 +70,6 @@ export default function BookDetailsPage() {
           bookFromConfig?.category === 'sacred-articles' ? 'sacred article' : 'book'
         } available from Adya Pustaka Bhandara.`
       : book.description;
-
-  if (!book) {
-    return (
-      <div className="py-[72px] md:py-[105px] bg-paper">
-        <SEO title={lang === 'kn' ? 'ಗ್ರಂಥ ಲಭ್ಯವಿಲ್ಲ' : 'Book Not Found'} />
-        <Container>
-          <div className="text-center py-16 px-6 bg-white border border-line max-w-lg mx-auto">
-            <h1 className="font-serif font-medium text-2xl md:text-3xl text-maroon mb-3">
-              {lang === 'kn' ? 'ಗ್ರಂಥ ಲಭ್ಯವಿಲ್ಲ' : 'Book Not Found'}
-            </h1>
-            <p className="text-muted text-sm mb-6 leading-relaxed">
-              {lang === 'kn'
-                ? 'ನೀವು ಹುಡುಕುತ್ತಿರುವ ಗ್ರಂಥವು ಪ್ರಸ್ತುತ ಲಭ್ಯವಿಲ್ಲ ಅಥವಾ ಪುಸ್ತಕ ಭಂಡಾರವನ್ನು ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ.'
-                : 'The requested book is currently not in the catalogue or the catalogue is being updated.'}
-            </p>
-            <Button variant="primary" href="/books">
-              {dp?.backBtn || (lang === 'kn' ? 'ಪುಸ್ತಕ ಭಂಡಾರಕ್ಕೆ ಹಿಂತಿರುಗಿ' : 'Back to Catalogue')}
-            </Button>
-          </div>
-        </Container>
-      </div>
-    );
-  }
 
   const handleWhatsAppEnquiry = () => {
     const text =
@@ -76,6 +88,7 @@ export default function BookDetailsPage() {
       <SEO
         title={seoTitle}
         description={seoDescription}
+        canonical={canonicalUrl}
         image={imageUrl}
         type="book"
         structuredData={{
@@ -83,15 +96,15 @@ export default function BookDetailsPage() {
           '@type': 'Book',
           name: seoTitle,
           description: seoDescription,
-          image: imageUrl.startsWith('http') ? imageUrl : `https://adyapustakabhandara.com${imageUrl}`,
-          url: `https://adyapustakabhandara.com/books/${slug}`,
+          image: imageUrl.startsWith('http') ? imageUrl : `https://adyaastrology.in${imageUrl}`,
+          url: `https://adyaastrology.in/books/${slug}`,
           inLanguage: 'kn',
           offers: {
             '@type': 'Offer',
             priceCurrency: 'INR',
             price: book.price,
             availability: 'https://schema.org/InStock',
-            url: `https://adyapustakabhandara.com/books/${slug}`,
+            url: `https://adyaastrology.in/books/${slug}`,
           },
         }}
       />

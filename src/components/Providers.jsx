@@ -22,8 +22,8 @@ export function LanguageProvider({ children }) {
     try {
       localStorage.setItem('apb_language', lang);
       document.documentElement.lang = lang;
-    } catch (e) {
-      console.error(e);
+    } catch {
+      // Storage may be unavailable in private or restricted browser contexts.
     }
   }, [lang]);
 
@@ -32,8 +32,8 @@ export function LanguageProvider({ children }) {
     try {
       localStorage.setItem('apb_language_selected', 'true');
       sessionStorage.setItem('apb_lang_prompt_dismissed', 'true');
-    } catch (e) {
-      console.error(e);
+    } catch {
+      // Continue with the in-memory language selection.
     }
     setShowLanguagePrompt(false);
   };
@@ -43,8 +43,8 @@ export function LanguageProvider({ children }) {
     try {
       localStorage.setItem('apb_language_selected', 'true');
       sessionStorage.setItem('apb_lang_prompt_dismissed', 'true');
-    } catch (e) {
-      console.error(e);
+    } catch {
+      // Continue with the in-memory language selection.
     }
   };
 
@@ -52,8 +52,8 @@ export function LanguageProvider({ children }) {
   const closeLanguageModal = () => {
     try {
       sessionStorage.setItem('apb_lang_prompt_dismissed', 'true');
-    } catch (e) {
-      console.error(e);
+    } catch {
+      // Closing the prompt should not block the rest of the interface.
     }
     setShowLanguagePrompt(false);
   };
@@ -138,11 +138,39 @@ export function LanguageProvider({ children }) {
   );
 }
 
+function sanitizeStoredCart(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((item) =>
+      item &&
+      typeof item === 'object' &&
+      typeof item.name === 'string' &&
+      item.name.trim()
+    )
+    .map((item) => {
+      const numericPrice = Number(item.price);
+      const numericQty = Number(item.quantity);
+      const safePrice =
+        Number.isFinite(numericPrice) && numericPrice >= 0
+          ? Math.min(numericPrice, 100_000_000)
+          : 0;
+      const safeQty = Number.isFinite(numericQty) ? Math.max(1, Math.min(99, Math.floor(numericQty))) : 1;
+      return {
+        ...(typeof item.id === 'string' ? { id: item.id } : {}),
+        ...(typeof item.bookId === 'string' ? { bookId: item.bookId } : {}),
+        name: item.name.trim().slice(0, 200),
+        price: safePrice,
+        quantity: safeQty,
+        type: item.type === 'digital' ? 'digital' : 'physical',
+      };
+    });
+}
+
 export function CartProvider({ children }) {
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem('apb_cart');
-      return saved ? JSON.parse(saved) : [];
+      return saved ? sanitizeStoredCart(JSON.parse(saved)) : [];
     } catch {
       return [];
     }
@@ -153,24 +181,44 @@ export function CartProvider({ children }) {
   useEffect(() => {
     try {
       localStorage.setItem('apb_cart', JSON.stringify(cart));
-    } catch (e) {
-      console.error('Failed to save cart to localStorage', e);
+    } catch {
+      // Storage may be unavailable in private or restricted browser contexts.
     }
   }, [cart]);
 
   const addToCart = (item) => {
+    if (!item || typeof item !== 'object') return;
+    const name = typeof item.name === 'string' ? item.name.trim().slice(0, 200) : '';
+    if (!name) return;
+
+    const numericPrice = Number(item.price);
+    const numericQuantity = Number(item.quantity);
+    const safeItem = {
+      ...item,
+      name,
+      price:
+        Number.isFinite(numericPrice) && numericPrice >= 0
+          ? Math.min(numericPrice, 100_000_000)
+          : 0,
+      quantity:
+        Number.isFinite(numericQuantity)
+          ? Math.max(1, Math.min(99, Math.floor(numericQuantity)))
+          : 1,
+      type: item.type === 'digital' ? 'digital' : 'physical',
+    };
+
     setCart((prev) => {
       const existing = prev.find(
-        (i) => (item.id && i.id === item.id) || i.name === item.name
+        (i) => (safeItem.id && i.id === safeItem.id) || i.name === safeItem.name
       );
       if (existing) {
         return prev.map((i) =>
-          (item.id && i.id === item.id) || i.name === item.name
-            ? { ...i, quantity: i.quantity + (item.quantity || 1) }
+          (safeItem.id && i.id === safeItem.id) || i.name === safeItem.name
+            ? { ...i, quantity: Math.min(99, i.quantity + safeItem.quantity) }
             : i
         );
       }
-      return [...prev, { ...item, quantity: item.quantity || 1 }];
+      return [...prev, safeItem];
     });
     setIsCartOpen(true);
   };
@@ -180,7 +228,7 @@ export function CartProvider({ children }) {
       prev
         .map((item) => {
           if (item.name === name) {
-            const newQty = item.quantity + delta;
+            const newQty = Math.min(99, item.quantity + delta);
             return newQty > 0 ? { ...item, quantity: newQty } : null;
           }
           return item;

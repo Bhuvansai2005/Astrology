@@ -5,9 +5,31 @@ import { useCart, useLanguage } from '../hooks';
 import { BUSINESS } from '../config';
 import { CATALOG_ITEMS } from '../categories';
 
-// Defensive sanitizer to prevent WhatsApp markdown formatting disruption or injection
-function sanitizeText(str = '') {
-  return str.replace(/[*_~`]/g, '').trim();
+// Defensive sanitizer to prevent WhatsApp markdown formatting disruption or line-break injection
+function sanitizeText(str = '', maxLength = 300, allowNewlines = false) {
+  const withoutControls = Array.from(str.replace(/[*_~`]/g, ''))
+    .filter((ch) => {
+      const code = ch.charCodeAt(0);
+      return code === 10 || code === 13 || (code >= 32 && code !== 127);
+    })
+    .join('');
+  const normalized = allowNewlines
+    ? withoutControls.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n')
+    : withoutControls.replace(/[\r\n]+/g, ' ');
+  return normalized.trim().slice(0, maxLength);
+}
+
+function generateOrderRef() {
+  const timePart = Date.now().toString(36).toUpperCase();
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const bytes = new Uint8Array(4);
+    crypto.getRandomValues(bytes);
+    const hexPart = Array.from(bytes, (b) => b.toString(16).padStart(2, '0'))
+      .join('')
+      .toUpperCase();
+    return `APB-${timePart}-${hexPart}`;
+  }
+  return `APB-${timePart}`;
 }
 
 export default function CheckoutPage() {
@@ -38,8 +60,9 @@ export default function CheckoutPage() {
 
     setError('');
 
-    const cleanName = sanitizeText(formData.name);
-    const cleanAddress = sanitizeText(formData.address);
+    const cleanName = sanitizeText(formData.name, 100, false);
+    const cleanEmail = sanitizeText(formData.email, 120, false);
+    const cleanAddress = sanitizeText(formData.address, 300, true);
     const digitsOnlyPhone = formData.phone.replace(/\D/g, '');
 
     if (cleanName.length < 2) {
@@ -53,40 +76,51 @@ export default function CheckoutPage() {
       return;
     }
 
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError(t.checkout?.emailError || 'Please enter a valid email address.');
+      return;
+    }
+
     if (cleanAddress.length < 5) {
       setError(t.checkout?.addressError || 'Please provide a complete delivery address with PIN code.');
       return;
     }
 
-    const refCode =
-      'APB-' +
-      Date.now().toString(36).toUpperCase() +
-      '-' +
-      Math.random().toString(36).substring(2, 6).toUpperCase();
+    const refCode = generateOrderRef();
 
-    // Security mitigation: Recalculate price from source-of-truth CATALOG_ITEMS to prevent client tampering
+    // Security mitigation: Recalculate prices from source-of-truth CATALOG_ITEMS to prevent client tampering
     let verifiedSubtotal = 0;
-    const items = cart.map((item) => {
-      const canonicalBook = CATALOG_ITEMS.find((b) => b.id === (item.bookId || item.id));
-      const authoritativePrice = canonicalBook ? canonicalBook.price : item.price;
-      const safeQuantity = Math.max(1, Math.floor(Number(item.quantity) || 1));
-      verifiedSubtotal += authoritativePrice * safeQuantity;
+    const items = cart
+      .map((item) => {
+        const canonicalBook = CATALOG_ITEMS.find((b) => b.id === (item.bookId || item.id));
+        if (!canonicalBook) return null;
+        const authoritativePrice = Number.isFinite(canonicalBook.price) && canonicalBook.price >= 0
+          ? canonicalBook.price
+          : 0;
+        const safeQuantity = Math.max(1, Math.min(99, Math.floor(Number(item.quantity) || 1)));
+        verifiedSubtotal += authoritativePrice * safeQuantity;
 
-      return {
-        bookId: item.bookId || item._id || item.id,
-        name: sanitizeText(canonicalBook?.title || item.name),
-        price: authoritativePrice,
-        quantity: safeQuantity,
-        type: item.type || 'physical',
-      };
-    });
+        return {
+          bookId: canonicalBook.id,
+          name: sanitizeText(canonicalBook.title, 200, false),
+          price: authoritativePrice,
+          quantity: safeQuantity,
+          type: item.type || 'physical',
+        };
+      })
+      .filter(Boolean);
+
+    if (items.length === 0) {
+      setError(t.checkout?.emptySummary || 'Your cart has no valid catalogue items.');
+      return;
+    }
 
     const itemsList = items
       .map((item) => `• ${item.name} (Qty: ${item.quantity}) - ₹${item.price * item.quantity}`)
       .join('\n');
 
     const msg = `*New Order - Adya Pustaka Bhandara*\n\n*Order Ref:* ${refCode}\n*Name:* ${cleanName}\n*Phone:* ${digitsOnlyPhone.slice(-10)}\n${
-      formData.email ? `*Email:* ${formData.email.trim()}\n` : ''
+      cleanEmail ? `*Email:* ${cleanEmail}\n` : ''
     }*Address:* ${cleanAddress}\n\n*Items:*\n${itemsList}\n\n*Total:* ₹${verifiedSubtotal}\n\nKindly confirm edition availability, postage, and payment instructions.`;
 
     setWhatsappUrl(`${BUSINESS.orderWhatsapp}?text=${encodeURIComponent(msg)}`);
@@ -94,7 +128,7 @@ export default function CheckoutPage() {
       orderRef: refCode,
       name: cleanName,
       phone: digitsOnlyPhone.slice(-10),
-      email: formData.email ? formData.email.trim() : undefined,
+      email: cleanEmail || undefined,
       address: cleanAddress,
       items,
       subtotal: verifiedSubtotal,
@@ -108,17 +142,11 @@ export default function CheckoutPage() {
     setError('');
     setSubmitting(true);
 
-    const whatsappWindow = window.open(whatsappUrl, '_blank');
+    const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     if (!whatsappWindow) {
       setSubmitting(false);
       setError(t.checkout?.popupBlockedError || 'Popup blocked. Please click the direct WhatsApp link below.');
       return;
-    }
-
-    try {
-      whatsappWindow.opener = null;
-    } catch {
-      // Ignore opener assignment errors on restricted contexts
     }
 
     const orderSubtotal = pendingOrder.subtotal ?? subtotal;
@@ -141,10 +169,8 @@ export default function CheckoutPage() {
         `apb_order_${orderData.orderRef}`,
         JSON.stringify({ order: orderData, whatsappUrl })
       );
-      // Keep customer's recent orders in localStorage as backup
-      const existingHistory = JSON.parse(localStorage.getItem('apb_orders') || '[]');
-      existingHistory.unshift(orderData);
-      localStorage.setItem('apb_orders', JSON.stringify(existingHistory.slice(0, 50)));
+      // Purge any legacy PII previously stored indefinitely in localStorage
+      localStorage.removeItem('apb_orders');
     } catch {
       // Ignore storage errors
     }
@@ -228,6 +254,7 @@ export default function CheckoutPage() {
                   required
                   type="text"
                   name="name"
+                  maxLength={100}
                   value={formData.name}
                   onChange={handleChange}
                   placeholder={t.checkout.fullNamePlaceholder}
@@ -241,6 +268,7 @@ export default function CheckoutPage() {
                   required
                   type="tel"
                   name="phone"
+                  maxLength={20}
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder={t.checkout.phonePlaceholder}
@@ -253,6 +281,7 @@ export default function CheckoutPage() {
                 <input
                   type="email"
                   name="email"
+                  maxLength={120}
                   value={formData.email}
                   onChange={handleChange}
                   placeholder={t.checkout.emailPlaceholder}
@@ -266,6 +295,7 @@ export default function CheckoutPage() {
                   required
                   name="address"
                   rows={3}
+                  maxLength={300}
                   value={formData.address}
                   onChange={handleChange}
                   placeholder={t.checkout.addressPlaceholder}

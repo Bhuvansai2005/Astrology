@@ -2,10 +2,11 @@ import { writeFile } from 'node:fs/promises';
 import { CATALOG_ITEMS } from '../src/categories/index.js';
 import { DIVINE_STORE_ITEMS } from '../src/data/divineStore.js';
 
-const baseUrl = 'https://adyapustakabhandara.com';
+const baseUrl = 'https://adyaastrology.in';
 const publicRoutes = [
   '/',
   '/about',
+  '/alankara',
   '/books',
   '/divine-store',
   '/yantras',
@@ -28,7 +29,14 @@ const publicRoutes = [
   '/terms-and-conditions',
 ];
 
-const bookRoutes = CATALOG_ITEMS.map(({ id }) => `/books/${encodeURIComponent(id)}`);
+const seenTitles = new Set();
+const uniqueBooks = CATALOG_ITEMS.filter(({ title }) => {
+  const key = (title || '').trim();
+  if (!key || seenTitles.has(key)) return false;
+  seenTitles.add(key);
+  return true;
+});
+const bookRoutes = uniqueBooks.map(({ id }) => `/books/${encodeURIComponent(id)}`);
 const divineStoreRoutes = DIVINE_STORE_ITEMS.map(({ id }) => `/divine-store/${encodeURIComponent(id)}`);
 const categoryRoutes = [
   ...new Set(CATALOG_ITEMS.map(({ category }) => category)),
@@ -47,5 +55,5 @@ await writeFile(
 );
 
 console.log(
-  `Generated sitemap with ${routes.length} URLs (${categoryRoutes.length} categories, ${bookRoutes.length} book listings).`
+  `Generated sitemap with ${routes.length} URLs (${categoryRoutes.length} categories, ${bookRoutes.length} unique book listings).`
 );

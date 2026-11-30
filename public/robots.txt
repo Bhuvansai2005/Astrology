@@ -4,4 +4,4 @@ Disallow: /order/
 Disallow: /checkout
 Disallow: /cart
 
-Sitemap: https://adyapustakabhandara.com/sitemap.xml
+Sitemap: https://adyaastrology.in/sitemap.xml

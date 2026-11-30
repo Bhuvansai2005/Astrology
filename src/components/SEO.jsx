@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../hooks';
 
-const BASE_URL = 'https://adyapustakabhandara.com';
+const BASE_URL = 'https://adyaastrology.in';
 const DEFAULT_IMAGE = `${BASE_URL}/images/brand/adya-logo.jpeg`;
 
 export default function SEO({
@@ -75,7 +75,12 @@ export default function SEO({
 
   if (!structuredData) return null;
 
-  const serializedStructuredData = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+  const serializedStructuredData = JSON.stringify(structuredData)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
   return (
     <script
       type="application/ld+json"

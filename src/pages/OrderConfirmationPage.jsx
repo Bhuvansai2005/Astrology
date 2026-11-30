@@ -6,13 +6,12 @@ import { BUSINESS } from '../config';
 
 function getCachedOrderData(orderRef) {
   try {
+    // Clean up any legacy indefinite PII from localStorage
+    localStorage.removeItem('apb_orders');
     const cached = sessionStorage.getItem(`apb_order_${orderRef}`);
-    if (cached) return JSON.parse(cached);
-
-    // Fallback: check localStorage history
-    const history = JSON.parse(localStorage.getItem('apb_orders') || '[]');
-    const matched = history.find((o) => o.orderRef === orderRef);
-    return matched ? { order: matched } : null;
+    if (!cached) return null;
+    const parsed = JSON.parse(cached);
+    return parsed && typeof parsed === 'object' && parsed.order ? parsed : null;
   } catch {
     return null;
   }

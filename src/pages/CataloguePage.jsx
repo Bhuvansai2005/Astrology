@@ -56,10 +56,16 @@ export default function CataloguePage() {
     });
   }, [t, cp.filters, isKn]);
 
-  // Compute category count breakdown for badges
+  // Compute category count breakdown for badges (deduplicated count for 'all')
   const categoryCounts = useMemo(() => {
-    const counts = { all: localizedBooks.length };
+    const counts = { all: 0 };
+    const seenAllTitles = new Set();
     localizedBooks.forEach((book) => {
+      const titleKey = (book.kannadaTitle || book.title || '').trim();
+      if (titleKey && !seenAllTitles.has(titleKey)) {
+        seenAllTitles.add(titleKey);
+        counts.all += 1;
+      }
       if (book.category) {
         counts[book.category] = (counts[book.category] || 0) + 1;
       }
@@ -67,11 +73,35 @@ export default function CataloguePage() {
     return counts;
   }, [localizedBooks]);
 
-  // Filter and sort items
+  // Show top categories by count in quick chip bar (+ selected category if outside top 10)
+  const quickFilters = useMemo(() => {
+    const allFilters = cp.filters || [];
+    const allChip = allFilters.find((f) => f.id === 'all');
+    const rest = allFilters
+      .filter((f) => f.id !== 'all')
+      .slice()
+      .sort((a, b) => (categoryCounts[b.id] || 0) - (categoryCounts[a.id] || 0));
+    const top = rest.slice(0, 9);
+    if (selectedCategory !== 'all' && !top.some((f) => f.id === selectedCategory)) {
+      const active = rest.find((f) => f.id === selectedCategory);
+      if (active) top.unshift(active);
+    }
+    return allChip ? [allChip, ...top] : top;
+  }, [cp.filters, categoryCounts, selectedCategory]);
+
+  // Filter and sort items (deduplicate cross-category repeats when viewing All Categories)
   const filteredAndSortedBooks = useMemo(() => {
+    const seenAllTitles = selectedCategory === 'all' ? new Set() : null;
     let result = localizedBooks.filter((book) => {
-      const matchesCategory = selectedCategory === 'all' || book.category === selectedCategory;
-      if (!matchesCategory) return false;
+      if (selectedCategory === 'all') {
+        const titleKey = (book.kannadaTitle || book.title || '').trim();
+        if (titleKey) {
+          if (seenAllTitles.has(titleKey)) return false;
+          seenAllTitles.add(titleKey);
+        }
+      } else if (book.category !== selectedCategory) {
+        return false;
+      }
 
       const q = searchQuery.trim().toLowerCase();
       if (!q) return true;
@@ -184,8 +214,8 @@ export default function CataloguePage() {
         : `Explore ${categoryBookCount} ${selectedCategoryLabel.toLowerCase()} from Adya Pustaka Bhandara.`;
   const canonical =
     selectedCategory === 'all'
-      ? 'https://adyapustakabhandara.com/books'
-      : `https://adyapustakabhandara.com/books?category=${encodeURIComponent(selectedCategory)}`;
+      ? 'https://adyaastrology.in/books'
+      : `https://adyaastrology.in/books?category=${encodeURIComponent(selectedCategory)}`;
 
   const hasActiveFilters = selectedCategory !== 'all' || searchQuery.trim() !== '' || sortBy !== 'default';
 
@@ -305,10 +335,10 @@ export default function CataloguePage() {
             </div>
           </div>
 
-          {/* Category Chips: Wrapped cleanly across rows so no category is cut off */}
+          {/* Quick Category Chips + Toggle for All Categories */}
           <div className="pt-2 border-t border-line/60">
             <div className="flex flex-wrap items-center gap-2 py-1">
-              {(cp.filters || []).map((cat) => {
+              {quickFilters.map((cat) => {
                 const count = categoryCounts[cat.id] || 0;
                 const isSelected = selectedCategory === cat.id;
                 return (
@@ -333,6 +363,24 @@ export default function CataloguePage() {
                   </Link>
                 );
               })}
+
+              {(cp.filters || []).length > quickFilters.length && (
+                <button
+                  type="button"
+                  onClick={() => setIsFilterDrawerOpen((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all duration-200 border border-dashed border-gold bg-white text-maroon hover:bg-cream"
+                >
+                  <span>
+                    {isFilterDrawerOpen
+                      ? isKn
+                        ? 'ವಿಭಾಗಗಳನ್ನು ಅಡಗಿಸಿ'
+                        : 'Hide All Categories'
+                      : isKn
+                        ? `+ ಎಲ್ಲಾ ${(cp.filters || []).length - 1} ವಿಭಾಗಗಳು`
+                        : `+ All ${(cp.filters || []).length - 1} Categories`}
+                  </span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -353,7 +401,7 @@ export default function CataloguePage() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-[420px] overflow-y-auto pr-1">
                 {(cp.filters || []).map((cat) => {
                   const isSelected = selectedCategory === cat.id;
                   const count = categoryCounts[cat.id] || 0;
@@ -403,7 +451,7 @@ export default function CataloguePage() {
                 <span>{selectedCategoryLabel}</span>
                 <button
                   type="button"
-                  onClick={() => setSelectedCategory('all')}
+                  onClick={() => handleCategorySelect('all')}
                   aria-label="Remove category filter"
                   className="hover:text-gold cursor-pointer"
                 >

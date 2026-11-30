@@ -5,6 +5,7 @@ import Layout from './components/Layout';
 
 // Lazy-loaded routes for code splitting and minimum initial bundle size
 const HomePage = lazy(() => import('./pages/HomePage'));
+const AlankaraPage = lazy(() => import('./pages/AlankaraPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const CataloguePage = lazy(() => import('./pages/CataloguePage'));
 const BookDetailsPage = lazy(() => import('./pages/BookDetailsPage'));
@@ -67,6 +68,7 @@ export default function App() {
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<HomePage />} />
+              <Route path="/alankara" element={<AlankaraPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/books" element={<CataloguePage />} />
               <Route path="/books/:slug" element={<BookDetailsPage />} />

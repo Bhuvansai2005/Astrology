@@ -245,59 +245,259 @@ export const kn = {
     "searchPlaceholder": "ಗ್ರಂಥದ ಶೀರ್ಷಿಕೆ ಅಥವಾ ವಿಷಯದಿಂದ ಹುಡುಕಿ...",
     "emptyState": "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದುವ ಗ್ರಂಥಗಳು ಲಭ್ಯವಿಲ್ಲ. ಶೀಘ್ರದಲ್ಲೇ ಹೊಸ ಗ್ರಂಥಗಳ ಪಟ್ಟಿಯನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗುವುದು.",
     "filters": [
-      {
-            "id": "all",
-            "label": "ಎಲ್ಲಾ ವಿಭಾಗಗಳು"
-      },
-      {
-            "id": "astrology",
-            "label": "ಜ್ಯೋತಿಷ್ಯ ಪುಸ್ತಕಗಳು"
-      },
-      {
-            "id": "vastu",
-            "label": "ವಾಸ್ತು ಶಾಸ್ತ್ರ"
-      },
-      {
-            "id": "prashna",
-            "label": "ಪ್ರಶ್ನ ಶಾಸ್ತ್ರ"
-      },
-      {
-            "id": "numerology",
-            "label": "ಸಂಖ್ಯಾಶಾಸ್ತ್ರ"
-      },
-      {
-            "id": "tantra-mantra",
-            "label": "ಯಂತ್ರ ಮಂತ್ರ ತಂತ್ರ"
-      },
-      {
-            "id": "remedies-shanti",
-            "label": "ಪರಿಹಾರ ಮತ್ತು ಶಾಂತಿ"
-      },
-      {
-            "id": "vedas-agamas",
-            "label": "ವೇದ ಮತ್ತು ಆಗಮ"
-      },
-      {
-            "id": "pooja-homa",
-            "label": "ಪೂಜಾ, ಹೋಮ ಮತ್ತು ಸಂಸ್ಕಾರ"
-      },
-      {
-            "id": "puranas-upanishads",
-            "label": "ಪುರಾಣ, ಉಪನಿಷತ್ ಮತ್ತು ಸ್ತೋತ್ರಗಳು"
-      },
-      {
-            "id": "yoga-ayurveda",
-            "label": "ಯೋಗ, ಆಯುರ್ವೇದ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ"
-      },
-      {
-            "id": "dharmashastra",
-            "label": "ಧರ್ಮಶಾಸ್ತ್ರ ಮತ್ತು ಸಾಹಿತ್ಯ"
-      },
-      {
-            "id": "sacred-articles",
-            "label": "ಧಾರ್ಮಿಕ ಪರಿಕರಗಳು ಮತ್ತು ಮಾಲೆಗಳು"
-      }
-]
+          {
+              "id": "all",
+              "label": "ಎಲ್ಲಾ ವಿಭಾಗಗಳು"
+          },
+          {
+              "id": "puranas",
+              "label": "ಪುರಾಣಗಳು"
+          },
+          {
+              "id": "adhyatma",
+              "label": "ಅಧ್ಯಾತ್ಮ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "vedavyasacharya",
+              "label": "ಚತುರ್ವೇದಿ ವಿ. ವೇದವ್ಯಾಸಾಚಾರ್ಯರು"
+          },
+          {
+              "id": "uttaradi-matha",
+              "label": "ಉತ್ತರಾದಿ ಮಠ"
+          },
+          {
+              "id": "sahitya-prakashana",
+              "label": "ಸಾಹಿತ್ಯ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "vidya-ganapathi-prakashana",
+              "label": "ಶ್ರೀ ವಿದ್ಯಾ ಗಣಪತಿ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "ramakrishna-ashrama",
+              "label": "ಶ್ರೀ ರಾಮಕೃಷ್ಣ ಆಶ್ರಮ"
+          },
+          {
+              "id": "omkara-prakashana",
+              "label": "ಓಂಕಾರ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "srinidhi-books",
+              "label": "ಶ್ರೀನಿಧಿ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "pracheta-book-house",
+              "label": "ಪ್ರಚೇತ ಬುಕ್ ಹೌಸ್"
+          },
+          {
+              "id": "ayodhya-prakashana",
+              "label": "ಅಯೋಧ್ಯಾ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "sanatana-dharma",
+              "label": "ಸನಾತನ ಧರ್ಮದ ಆಚಾರವಿಚಾರಗಳು"
+          },
+          {
+              "id": "madhwa-grantha-prakashana",
+              "label": "ಶ್ರೀಮಾಧ್ವಗ್ರಂಥ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "nirantara-prakashana",
+              "label": "ನಿರಂತರ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "astrology",
+              "label": "ಜ್ಯೋತಿಷ್ಯ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "samaja-pustakalaya",
+              "label": "ಸಮಾಜ ಪುಸ್ತಕಾಲಯ ಧಾರವಾಡ"
+          },
+          {
+              "id": "santhoshkumar-mehendale",
+              "label": "ಸಂತೋಷಕುಮಾರ ಮೆಹೆಂದಳೆ"
+          },
+          {
+              "id": "gita-press",
+              "label": "ಗೀತಾ ಪ್ರೆಸ್ ಗೋರಖಪುರ್"
+          },
+          {
+              "id": "sarvajnacharya-trust",
+              "label": "ಶ್ರೀ ಸರ್ವಜ್ಞಾಚಾರ್ಯ ಸೇವಾ ಟ್ರಸ್ಟ"
+          },
+          {
+              "id": "ashtanga-yoga",
+              "label": "ಅಷ್ಟಾಂಗ ಯೋಗ ವಿಜ್ಞಾನ ಮಂದಿರ"
+          },
+          {
+              "id": "ankitha-prakashana",
+              "label": "ಅಂಕಿತ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "ananta-prakashana",
+              "label": "ಅನಂತ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "chinmaya-prakashana",
+              "label": "ಚಿನ್ಮಯ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "sri-pustakam",
+              "label": "ಶ್ರೀ ಪುಸ್ತಕಮ್"
+          },
+          {
+              "id": "ramayana-mahabharata",
+              "label": "ರಾಮಾಯಣ ಮಹಾಭಾರತ"
+          },
+          {
+              "id": "janapada-university",
+              "label": "ಕರ್ನಾಟಕ ಜಾನಪದ ವಿಶ್ವವಿದ್ಯಾಲಯ"
+          },
+          {
+              "id": "hbh-books",
+              "label": "HBH BOOKS"
+          },
+          {
+              "id": "vedas",
+              "label": "ವೇದ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "sakshi-trust",
+              "label": "ಸಾಕ್ಷಿ ಸೇವಾ ಟ್ರಸ್ಟ್"
+          },
+          {
+              "id": "sahana-publication",
+              "label": "ಸಹನಾ ಪಬ್ಲಿಕೇಶನ್"
+          },
+          {
+              "id": "temple-inscriptions",
+              "label": "ದೇವಾಲಯ ಸ್ಮಾರಕ ಶಾಸನಗಳ ಪುಸ್ತಕ"
+          },
+          {
+              "id": "shadja",
+              "label": "ಷಡ್ಜ"
+          },
+          {
+              "id": "tukaram-jadhav",
+              "label": "ತುಕಾರಾಮ ಜಾಧವ"
+          },
+          {
+              "id": "rishis",
+              "label": "ಋಷಿಗಳ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "yaji-prakashana",
+              "label": "ಯಾಜಿ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "chhatrapati-shivaji",
+              "label": "ಛತ್ರಪತಿ ಶಿವಾಜಿ"
+          },
+          {
+              "id": "iskcon",
+              "label": "ಇಸ್ಕಾನ್"
+          },
+          {
+              "id": "sapna-book-house",
+              "label": "ಸಪ್ನ ಬುಕ್ ಹೌಸ್"
+          },
+          {
+              "id": "childrens-spiritual",
+              "label": "ಮಕ್ಕಳ ಆಧ್ಯಾತ್ಮ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "bhagavad-gita",
+              "label": "ಭಗವದ್ಗೀತೆಗಳು"
+          },
+          {
+              "id": "sri-krishna",
+              "label": "ಶ್ರೀಕೃಷ್ಣನ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "osho",
+              "label": "ಓಶೋ (osho)"
+          },
+          {
+              "id": "vyasanakere-prabhanjanacharya",
+              "label": "ಡಾ. ವ್ಯಾಸನಕೆರೆ ಪ್ರಭಂಜನಾಚಾರ"
+          },
+          {
+              "id": "vasantha-prakashana",
+              "label": "ವಸಂತ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "pandit-aradhya",
+              "label": "ಪಂಡಿತ್ ಆರಾಧ್ಯ"
+          },
+          {
+              "id": "om-mall",
+              "label": "ಓಂ ಮಾಲ್"
+          },
+          {
+              "id": "sonda-matha",
+              "label": "ಸೋಂದಾ ಮಠ"
+          },
+          {
+              "id": "upasana-prakashana",
+              "label": "ಉಪಾಸನಾ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "kamadhenu-prakashana",
+              "label": "ಕಾಮಧೇನು ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "devi-books",
+              "label": "ದೇವಿ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "bhagavata",
+              "label": "ಭಾಗವತ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "siddheshwara-swami",
+              "label": "ಸಿದ್ದೇಶ್ವರ ಸ್ವಾಮಿ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "bharata-samskruti",
+              "label": "ಭಾರತ ಸಂಸ್ಕೃತಿ ಪ್ರಕಾಶನ"
+          },
+          {
+              "id": "vishnu-sahasranama",
+              "label": "ಶ್ರೀವಿಷ್ಣು ಸಹಸ್ರನಾಮ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "vidyapeetha",
+              "label": "ವಿದ್ಯಾಪೀಠ"
+          },
+          {
+              "id": "kaustubha",
+              "label": "ಕೌಸ್ತುಭ"
+          },
+          {
+              "id": "saraswati-ratnakara",
+              "label": "ಸರಸ್ವತಿ ರತ್ನಾಕರ"
+          },
+          {
+              "id": "bannanje-govindacharya",
+              "label": "ಡಾ. ಶ್ರೀ ಬನ್ನಂಜೆ ಗೋವಿಂದಾಚಾರ್ಯ"
+          },
+          {
+              "id": "sahityaloka",
+              "label": "ಸಾಹಿತ್ಯಲೋಕ"
+          },
+          {
+              "id": "tantra-mantra",
+              "label": "ಯಂತ್ರ ಮಂತ್ರ ತಂತ್ರ ಪುಸ್ತಕಗಳು"
+          },
+          {
+              "id": "other-books",
+              "label": "ಇತರೆ ಪುಸ್ತಕಗಳು (Other / Uncategorized)"
+          },
+          {
+              "id": "sacred-articles",
+              "label": "ಧಾರ್ಮಿಕ ಪರಿಕರಗಳು ಮತ್ತು ಮಾಲೆಗಳು"
+          }
+      ]
   },
   "bookDetailsPage": {
     "home": "ಮುಖಪುಟ",

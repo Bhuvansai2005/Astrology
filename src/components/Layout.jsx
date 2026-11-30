@@ -140,9 +140,8 @@ export function LocationSection() {
       <Container>
         <div
           ref={ref}
-          className={`transition-all duration-700 ${
-            isVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
-          }`}
+          className={`transition-all duration-700 ${isVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
+            }`}
         >
           {/* Header row: LOCATION badge pill + Title on left, Open in Maps on right */}
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -188,6 +187,7 @@ export function LocationSection() {
               src={`https://maps.google.com/maps?q=12.4236252,77.223731&hl=${isKn ? 'kn' : 'en'}&z=16&output=embed`}
               className="h-full w-full border-0"
               loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-popups"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
             />
