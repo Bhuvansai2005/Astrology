@@ -19,11 +19,19 @@ import { CATALOG_ITEMS } from '../categories';
 
 const ITEMS_PER_PAGE = 24;
 
+function getBookCategories(book) {
+  return Array.isArray(book?.categories) && book.categories.length > 0
+    ? book.categories
+    : [book?.category].filter(Boolean);
+}
+
 export default function CataloguePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
   const requestedCategory = searchParams.get('category');
-  const selectedCategory = CATALOG_ITEMS.some((book) => book.category === requestedCategory)
+  const selectedCategory = CATALOG_ITEMS.some((book) =>
+    getBookCategories(book).includes(requestedCategory)
+  )
     ? requestedCategory
     : 'all';
   const [sortBy, setSortBy] = useState('default'); // 'default', 'price-low', 'price-high', 'newest', 'alpha-asc', 'alpha-desc'
@@ -40,36 +48,36 @@ export default function CataloguePage() {
 
   // Localized books dataset with author, categories, and searchable strings
   const localizedBooks = useMemo(() => {
+    const filterMap = new Map((cp.filters || []).map((f) => [f.id, f.label]));
     return CATALOG_ITEMS.map((item) => {
       const bookInfo = t.bookDetailsPage?.books?.[item.id] || {};
-      const catConfig = cp.filters?.find((f) => f.id === item.category);
+      const itemCategories = getBookCategories(item);
+      const primaryCategory = itemCategories[0] || item.category;
+      const allCategoryLabels = itemCategories
+        .map((catId) => filterMap.get(catId) || catId)
+        .join(' ');
       return {
         ...item,
+        categories: itemCategories,
         title: bookInfo.title || item.title || item.id,
         kannadaTitle: item.title,
         englishTitle: item.englishTitle || '',
         sanskritLabel: item.sanskritLabel || 'ಗ್ರಂಥ',
         description: bookInfo.description || item.description || '',
         author: bookInfo.author || (isKn ? 'ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ' : 'Adya Pustaka Bhandara'),
-        categoryLabel: catConfig?.label || item.category,
+        categoryLabel: filterMap.get(primaryCategory) || primaryCategory,
+        allCategoryLabels,
       };
     });
   }, [t, cp.filters, isKn]);
 
-  // Compute category count breakdown for badges (deduplicated by title + price for 'all')
+  // Compute category count breakdown for badges across all categories
   const categoryCounts = useMemo(() => {
-    const counts = { all: 0 };
-    const seenAllKeys = new Set();
+    const counts = { all: localizedBooks.length };
     localizedBooks.forEach((book) => {
-      const titlePart = (book.kannadaTitle || book.title || '').trim();
-      const dedupeKey = `${titlePart}::${book.price ?? ''}`;
-      if (titlePart && !seenAllKeys.has(dedupeKey)) {
-        seenAllKeys.add(dedupeKey);
-        counts.all += 1;
-      }
-      if (book.category) {
-        counts[book.category] = (counts[book.category] || 0) + 1;
-      }
+      getBookCategories(book).forEach((cat) => {
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
     });
     return counts;
   }, [localizedBooks]);
@@ -90,18 +98,10 @@ export default function CataloguePage() {
     return allChip ? [allChip, ...top] : top;
   }, [cp.filters, categoryCounts, selectedCategory]);
 
-  // Filter and sort items (deduplicate by title + price when viewing All Categories)
+  // Filter and sort unique items by category tag and search query
   const filteredAndSortedBooks = useMemo(() => {
-    const seenAllKeys = selectedCategory === 'all' ? new Set() : null;
     let result = localizedBooks.filter((book) => {
-      if (selectedCategory === 'all') {
-        const titlePart = (book.kannadaTitle || book.title || '').trim();
-        const dedupeKey = `${titlePart}::${book.price ?? ''}`;
-        if (titlePart) {
-          if (seenAllKeys.has(dedupeKey)) return false;
-          seenAllKeys.add(dedupeKey);
-        }
-      } else if (book.category !== selectedCategory) {
+      if (selectedCategory !== 'all' && !getBookCategories(book).includes(selectedCategory)) {
         return false;
       }
 
@@ -114,7 +114,7 @@ export default function CataloguePage() {
         (book.englishTitle && book.englishTitle.toLowerCase().includes(q)) ||
         (book.sanskritLabel && book.sanskritLabel.toLowerCase().includes(q)) ||
         (book.author && book.author.toLowerCase().includes(q)) ||
-        (book.categoryLabel && book.categoryLabel.toLowerCase().includes(q)) ||
+        (book.allCategoryLabels && book.allCategoryLabels.toLowerCase().includes(q)) ||
         (book.description && book.description.toLowerCase().includes(q))
       );
     });
@@ -537,7 +537,7 @@ export default function CataloguePage() {
                 title={book.title}
                 subtitle={book.englishTitle}
                 author={book.author}
-                categoryLabel={book.categoryLabel}
+                categoryLabel={selectedCategory !== 'all' ? selectedCategoryLabel : book.categoryLabel}
                 description={book.description}
                 price={book.price}
                 imageUrl={book.imageUrl}

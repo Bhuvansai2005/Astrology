@@ -17,8 +17,8 @@
 
 ## 📦 What the Platform Offers
 
-### 1. Complete Book Catalogue (1,669 Items Across 62 Categories)
-1,662 authentic catalog book entries across 61 categories (from `All Books By Category`, spanning Puranas, Adhyatma, Astrology, Tantra-Mantra, Vedas, Ramayana & Mahabharata, Bhagavad Gita, and renowned Kannada & Sanskrit publications/mutts) plus 7 Sacred Articles (`sacred-articles`), with instant search, multi-faceted filtering, sorting, bilingual summaries, and one-tap WhatsApp ordering:
+### 1. Complete Book Catalogue (922 Unique Items Across 62 Categories)
+915 unique book editions (tagged across 61 subject & publisher categories from `All Books By Category`, spanning Puranas, Adhyatma, Astrology, Tantra-Mantra, Vedas, Ramayana & Mahabharata, Bhagavad Gita, and renowned Kannada & Sanskrit publications/mutts) plus 7 Sacred Articles (`sacred-articles`), with instant search, multi-faceted filtering, sorting, bilingual summaries, and one-tap WhatsApp ordering:
 1. **ಪುರಾಣಗಳು, ರಾಮಾಯಣ-ಮಹಾಭಾರತ & ಭಾಗವತ** (Puranas, Epics & Bhagavata)
 2. **ಅಧ್ಯಾತ್ಮ, ವೇದ & ಭಗವದ್ಗೀತೆ** (Spirituality, Vedas & Bhagavad Gita)
 3. **ಜ್ಯೋತಿಷ್ಯ & ಯಂತ್ರ-ಮಂತ್ರ-ತಂತ್ರ** (Vedic Astrology, Yantra, Mantra & Tantra)
@@ -115,12 +115,14 @@ Adya Pustaka Bhandara/
 │       ├── brand/                        # Official emblem, hero banners, and logos
 │       ├── bracelets/                    # 19 crystal bracelet WebP images
 │       ├── decor/                        # 20 Kalasha & deity Alankara decoration photos
+│       ├── digital-books/                # 4 digital edition WebP covers
 │       ├── sacred-articles/              # Sacred article and mala images
-│       └── <category-slug>/              # 61 category folders containing WebP book covers
+│       └── books/                        # 915 unique WebP book covers
 ├── src/                                  # Application source code
-│   ├── categories/                       # 62 modular book category datasets (1,669 listings)
-│   │   ├── index.js                      # Unified CATALOG_ITEMS export
-│   │   └── ...                           # Category data files
+│   ├── categories/                       # Unique multi-category book & article datasets (922 items)
+│   │   ├── index.js                      # Unified CATALOG_ITEMS & BOOKS_BY_CATEGORY exports
+│   │   ├── books.js                      # 915 unique books with multi-category tags
+│   │   └── sacred-articles.js            # 7 Sacred Articles & Malas
 │   ├── components/                       # Modular UI components
 │   │   ├── CartDrawer.jsx                # Slide-out shopping cart drawer
 │   │   ├── Footer.jsx                    # Institutional footer with links & contacts
@@ -139,7 +141,7 @@ Adya Pustaka Bhandara/
 │   ├── pages/                            # Code-split page components
 │   │   ├── HomePage.jsx                  # Homepage with 6 institutional sections
 │   │   ├── AlankaraPage.jsx              # Kalasha & deity floral decoration gallery
-│   │   ├── CataloguePage.jsx             # 1,669 items with search, 62 filters & pagination
+│   │   ├── CataloguePage.jsx             # 922 unique items with search, 62 filters & pagination
 │   │   ├── BookDetailsPage.jsx           # Individual book detail view
 │   │   ├── DivineStorePage.jsx           # Sacred items showcase & WhatsApp order
 │   │   ├── YantrasPage.jsx               # 10 Consecrated Yantras showcase

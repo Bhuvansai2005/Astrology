@@ -56,14 +56,7 @@ export default function BookDetailsPage() {
   }
 
   const imageUrl = bookFromConfig?.imageUrl || '';
-  const canonicalBookId = bookFromConfig
-    ? CATALOG_ITEMS.find(
-        (b) =>
-          (b.title || '').trim() === (bookFromConfig.title || '').trim() &&
-          b.price === bookFromConfig.price
-      )?.id || slug
-    : slug;
-  const canonicalUrl = `https://adyaastrology.in/books/${encodeURIComponent(canonicalBookId)}`;
+  const canonicalUrl = `https://adyaastrology.in/books/${encodeURIComponent(slug)}`;
   const seoTitle =
     lang === 'en' && bookFromConfig?.englishTitle
       ? bookFromConfig.englishTitle

@@ -31,7 +31,13 @@ const publicRoutes = [
 
 const divineStoreRoutes = DIVINE_STORE_ITEMS.map(({ id }) => `/divine-store/${encodeURIComponent(id)}`);
 const categoryRoutes = [
-  ...new Set(CATALOG_ITEMS.map(({ category }) => category)),
+  ...new Set(
+    CATALOG_ITEMS.flatMap((book) =>
+      Array.isArray(book.categories) && book.categories.length > 0
+        ? book.categories
+        : [book.category].filter(Boolean)
+    )
+  ),
 ].map((category) => `/books?category=${encodeURIComponent(category)}`);
 const routes = [
   ...new Set([...publicRoutes, ...divineStoreRoutes, ...categoryRoutes]),
