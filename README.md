@@ -88,7 +88,7 @@ Structured traditional classes in Vedic Astrology, Vastu Shastra, Vedas, Numerol
 ## 🌐 Technical SEO & Performance
 
 - **SEO Score**: 100/100
-- **Dynamic XML Sitemap**: Auto-generated via `scripts/generate-sitemap.mjs` containing **1,003 canonical URLs** (all pages, 62 categories, 914 unique book/article listings, and divine store items).
+- **Dynamic XML Sitemap**: Auto-generated via `scripts/generate-sitemap.mjs` containing **90 canonical URLs** (23 core & service pages, 5 Divine Store pages, and 62 category routes).
 - **Robots.txt & Meta Tags**: Full Open Graph, Twitter Cards, canonical links, and bilingual meta descriptions.
 - **JSON-LD Schema**:
   - `Organization` & `Store` schema on homepage
@@ -109,10 +109,12 @@ Adya Pustaka Bhandara/
 │   ├── favicon-32x32.png                 # Standard 32x32 PNG favicon
 │   ├── apple-touch-icon.png              # 180x180 iOS touch icon
 │   ├── site.webmanifest                  # Web app manifest for mobile installation
-│   ├── sitemap.xml                       # 1,003 canonical indexed URLs
+│   ├── sitemap.xml                       # 90 canonical indexed URLs
 │   ├── robots.txt                        # Search engine crawler guidelines
 │   └── images/                           # WebP and JPEG imagery
 │       ├── brand/                        # Official emblem, hero banners, and logos
+│       ├── bracelets/                    # 19 crystal bracelet WebP images
+│       ├── decor/                        # 20 Kalasha & deity Alankara decoration photos
 │       ├── sacred-articles/              # Sacred article and mala images
 │       └── <category-slug>/              # 61 category folders containing WebP book covers
 ├── src/                                  # Application source code
@@ -123,12 +125,12 @@ Adya Pustaka Bhandara/
 │   │   ├── CartDrawer.jsx                # Slide-out shopping cart drawer
 │   │   ├── Footer.jsx                    # Institutional footer with links & contacts
 │   │   ├── Header.jsx                    # Responsive header, hamburger morph & dropdown
-│   │   ├── Layout.jsx                    # Root layout, TopProgressBar & page wrapper
+│   │   ├── Layout.jsx                    # Root layout, progress bar & page wrapper
 │   │   ├── OptimizedImage.jsx            # Responsive WebP/JPEG picture component
 │   │   ├── Providers.jsx                 # Language & Cart context providers + modal
 │   │   ├── SEO.jsx                       # Dynamic document title, meta & JSON-LD
 │   │   ├── SocialIcons.jsx               # Vector social & communication icons
-│   │   └── UI.jsx                        # Button, CategoryCard, BackToTop, SectionHeading
+│   │   └── UI.jsx                        # Button, CategoryCard, BackToTop, SectionKicker
 │   ├── data/
 │   │   └── divineStore.js                # Divine store items, sizes, crystals, prices
 │   ├── locales/
@@ -136,6 +138,7 @@ Adya Pustaka Bhandara/
 │   │   └── kn.js                         # Kannada UI & page dictionaries
 │   ├── pages/                            # Code-split page components
 │   │   ├── HomePage.jsx                  # Homepage with 6 institutional sections
+│   │   ├── AlankaraPage.jsx              # Kalasha & deity floral decoration gallery
 │   │   ├── CataloguePage.jsx             # 1,669 items with search, 62 filters & pagination
 │   │   ├── BookDetailsPage.jsx           # Individual book detail view
 │   │   ├── DivineStorePage.jsx           # Sacred items showcase & WhatsApp order
@@ -156,7 +159,7 @@ Adya Pustaka Bhandara/
 │   ├── index.css                         # Tailwind v4 theme, animations & reduced-motion
 │   └── main.jsx                          # React 19 application entry point
 ├── scripts/
-│   ├── generate-sitemap.mjs              # Dynamic 1,003-URL sitemap generator
+│   ├── generate-sitemap.mjs              # Dynamic 90-URL sitemap generator
 │   └── optimize-images.mjs               # Sharp-based WebP image optimization script
 ├── index.html                            # Root HTML template, preloads & DNS prefetch
 ├── package.json                          # Scripts & dependencies
@@ -184,7 +187,7 @@ npm run dev
 ```
 
 ### 3. Production Build
-Generates the sitemap with 1,003 URLs and compiles optimized production bundles into `dist/`:
+Generates the sitemap with 90 URLs and compiles optimized production bundles into `dist/`:
 ```bash
 npm run build
 ```

@@ -3,7 +3,7 @@ import { Button, Container, SectionKicker } from '../components/UI';
 import OptimizedImage from '../components/OptimizedImage';
 import SEO from '../components/SEO';
 import { useCart, useLanguage } from '../hooks';
-import { BUSINESS, CATEGORY_IMAGES } from '../config';
+import { BUSINESS } from '../config';
 import { CATALOG_ITEMS } from '../categories';
 
 export default function BookDetailsPage() {
@@ -55,9 +55,13 @@ export default function BookDetailsPage() {
     );
   }
 
-  const imageUrl = CATEGORY_IMAGES[slug] || bookFromConfig?.imageUrl || '';
+  const imageUrl = bookFromConfig?.imageUrl || '';
   const canonicalBookId = bookFromConfig
-    ? CATALOG_ITEMS.find((b) => (b.title || '').trim() === (bookFromConfig.title || '').trim())?.id || slug
+    ? CATALOG_ITEMS.find(
+        (b) =>
+          (b.title || '').trim() === (bookFromConfig.title || '').trim() &&
+          b.price === bookFromConfig.price
+      )?.id || slug
     : slug;
   const canonicalUrl = `https://adyaastrology.in/books/${encodeURIComponent(canonicalBookId)}`;
   const seoTitle =

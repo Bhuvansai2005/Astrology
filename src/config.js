@@ -19,19 +19,5 @@ export const BUSINESS = {
 
 export const HERO_IMAGES = {
   hero: '/images/brand/hero.webp',
-  heroTablet: '/images/brand/hero.webp',
   heroMobile: '/images/brand/hero-mobile.webp',
-  about: '/images/brand/charaka-samhite.webp',
-  location: '/images/brand/dharmasindhu.webp',
-};
-
-export const CATEGORY_IMAGES = {
-  puranas: '/images/puranas/mahabharata-tatparya-nirnaya-8-bhagagalu.webp',
-  adhyatma: '/images/adhyatma/vaijayamtipura.webp',
-  astrology: '/images/astrology/aashleshakalpa.webp',
-  'tantra-mantra': '/images/tantra-mantra/chamatkara-chamdrike-tantra-mantra.webp',
-  vedas: '/images/vedas/4-vedagala-26-pustakagala-set.webp',
-  'ramayana-mahabharata': '/images/ramayana-mahabharata/kurukshetra-bhaga-1-2-ramayana-mahabharata.webp',
-  'bhagavad-gita': '/images/bhagavad-gita/sarvamula-gramthagalu-gita-prasthana.webp',
-  'sacred-articles': '/images/sacred-articles/arishina-male.webp',
 };

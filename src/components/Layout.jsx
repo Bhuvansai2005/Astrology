@@ -3,12 +3,11 @@ import Header, { TopStrip } from './Header';
 import Footer from './Footer';
 import CartDrawer from './CartDrawer';
 import SEO from './SEO';
-import { BackToTop, CommunityCard, Container } from './UI';
-import { WhatsAppIcon, TelegramIcon } from './SocialIcons';
+import { BackToTop, Container } from './UI';
 import { useCart, useLanguage, useRevealOnScroll } from '../hooks';
 import { BUSINESS } from '../config';
 
-export function FloatingCartButton() {
+function FloatingCartButton() {
   const { totalItems, openCart, isCartOpen } = useCart();
   const { t } = useLanguage();
 
@@ -61,7 +60,7 @@ export function FloatingCartButton() {
   );
 }
 
-export function TopProgressBar() {
+function TopProgressBar() {
   const location = useLocation();
 
   return (
@@ -98,35 +97,6 @@ export default function Layout() {
       <FloatingCartButton />
       <BackToTop />
     </div>
-  );
-}
-
-export function CommunitySection() {
-  const { t } = useLanguage();
-
-  return (
-    <section className="bg-cream-warm py-[72px] md:py-[105px]">
-      <Container className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <CommunityCard
-          icon={<WhatsAppIcon className="w-6 h-6 text-[#25D366]" />}
-          badge={t.communities.whatsappBadge}
-          title={t.communities.whatsappTitle}
-          description={t.communities.whatsappDesc}
-          linkText={t.communities.whatsappBtn}
-          href={BUSINESS.whatsappGroup}
-          variant="whatsapp"
-        />
-        <CommunityCard
-          icon={<TelegramIcon className="w-6 h-6 text-[#229ED9]" />}
-          badge={t.communities.telegramBadge}
-          title={t.communities.telegramTitle}
-          description={t.communities.telegramDesc}
-          linkText={t.communities.telegramBtn}
-          href={BUSINESS.telegram}
-          variant="telegram"
-        />
-      </Container>
-    </section>
   );
 }
 

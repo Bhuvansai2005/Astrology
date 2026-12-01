@@ -29,20 +29,12 @@ const publicRoutes = [
   '/terms-and-conditions',
 ];
 
-const seenTitles = new Set();
-const uniqueBooks = CATALOG_ITEMS.filter(({ title }) => {
-  const key = (title || '').trim();
-  if (!key || seenTitles.has(key)) return false;
-  seenTitles.add(key);
-  return true;
-});
-const bookRoutes = uniqueBooks.map(({ id }) => `/books/${encodeURIComponent(id)}`);
 const divineStoreRoutes = DIVINE_STORE_ITEMS.map(({ id }) => `/divine-store/${encodeURIComponent(id)}`);
 const categoryRoutes = [
   ...new Set(CATALOG_ITEMS.map(({ category }) => category)),
 ].map((category) => `/books?category=${encodeURIComponent(category)}`);
 const routes = [
-  ...new Set([...publicRoutes, ...divineStoreRoutes, ...categoryRoutes, ...bookRoutes]),
+  ...new Set([...publicRoutes, ...divineStoreRoutes, ...categoryRoutes]),
 ];
 const entries = routes
   .map((route) => `  <url><loc>${baseUrl}${route}</loc></url>`)
@@ -55,5 +47,5 @@ await writeFile(
 );
 
 console.log(
-  `Generated sitemap with ${routes.length} URLs (${categoryRoutes.length} categories, ${bookRoutes.length} unique book listings).`
+  `Generated sitemap with ${routes.length} URLs (${publicRoutes.length} pages, ${divineStoreRoutes.length} store items, ${categoryRoutes.length} categories).`
 );

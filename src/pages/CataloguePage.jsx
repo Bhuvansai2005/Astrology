@@ -56,14 +56,15 @@ export default function CataloguePage() {
     });
   }, [t, cp.filters, isKn]);
 
-  // Compute category count breakdown for badges (deduplicated count for 'all')
+  // Compute category count breakdown for badges (deduplicated by title + price for 'all')
   const categoryCounts = useMemo(() => {
     const counts = { all: 0 };
-    const seenAllTitles = new Set();
+    const seenAllKeys = new Set();
     localizedBooks.forEach((book) => {
-      const titleKey = (book.kannadaTitle || book.title || '').trim();
-      if (titleKey && !seenAllTitles.has(titleKey)) {
-        seenAllTitles.add(titleKey);
+      const titlePart = (book.kannadaTitle || book.title || '').trim();
+      const dedupeKey = `${titlePart}::${book.price ?? ''}`;
+      if (titlePart && !seenAllKeys.has(dedupeKey)) {
+        seenAllKeys.add(dedupeKey);
         counts.all += 1;
       }
       if (book.category) {
@@ -89,15 +90,16 @@ export default function CataloguePage() {
     return allChip ? [allChip, ...top] : top;
   }, [cp.filters, categoryCounts, selectedCategory]);
 
-  // Filter and sort items (deduplicate cross-category repeats when viewing All Categories)
+  // Filter and sort items (deduplicate by title + price when viewing All Categories)
   const filteredAndSortedBooks = useMemo(() => {
-    const seenAllTitles = selectedCategory === 'all' ? new Set() : null;
+    const seenAllKeys = selectedCategory === 'all' ? new Set() : null;
     let result = localizedBooks.filter((book) => {
       if (selectedCategory === 'all') {
-        const titleKey = (book.kannadaTitle || book.title || '').trim();
-        if (titleKey) {
-          if (seenAllTitles.has(titleKey)) return false;
-          seenAllTitles.add(titleKey);
+        const titlePart = (book.kannadaTitle || book.title || '').trim();
+        const dedupeKey = `${titlePart}::${book.price ?? ''}`;
+        if (titlePart) {
+          if (seenAllKeys.has(dedupeKey)) return false;
+          seenAllKeys.add(dedupeKey);
         }
       } else if (book.category !== selectedCategory) {
         return false;

@@ -277,7 +277,7 @@ export default function DivineStorePage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                   {activeItem.bracelets.map((b, idx) => {
                     const whatsappMsg = isKn
                       ? `ನಮಸ್ಕಾರ, ಆದ್ಯ ಡಿವೈನ್ ಸ್ಟೋರ್‌ನಿಂದ ${b.knName} (${b.name}) ಬ್ರಾಸ್ಲೈಟ್‌ನ ಬೆಲೆ ಮತ್ತು ಲಭ್ಯತೆಯ ವಿವರ ತಿಳಿಸಿ.`
@@ -289,20 +289,36 @@ export default function DivineStorePage() {
                         href={`${BUSINESS.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex flex-col justify-between border border-gold/50 bg-white p-3 hover:border-maroon hover:bg-cream-warm hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 active:scale-[0.98]"
+                        className="group flex flex-col justify-between border border-gold/50 bg-white overflow-hidden hover:border-maroon hover:bg-cream-warm hover:-translate-y-1 hover:shadow-md transition-all duration-200 active:scale-[0.98]"
                       >
                         <div>
-                          <span className="text-[9px] font-bold text-gold uppercase tracking-wider block">
-                            #{String(idx + 1).padStart(2, '0')}
-                          </span>
-                          <p className="m-0 font-serif text-sm font-bold text-maroon group-hover:text-gold-dark mt-0.5 leading-snug">
-                            {isKn ? b.knName : b.name}
-                          </p>
-                          <p className="m-0 text-[10px] text-muted">
-                            {isKn ? b.name : b.knName}
-                          </p>
+                          {b.imageUrl && (
+                            <div className="relative aspect-square w-full overflow-hidden border-b border-gold/30 bg-paper-gold/20">
+                              <OptimizedImage
+                                src={b.imageUrl}
+                                alt={isKn ? `${b.knName} (${b.name})` : b.name}
+                                width="320"
+                                height="320"
+                                loading="lazy"
+                                decoding="async"
+                                pictureClassName="block h-full w-full"
+                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                              <span className="absolute top-1.5 left-1.5 bg-white/90 px-1.5 py-0.5 text-[9px] font-bold text-maroon border border-gold/40">
+                                #{String(idx + 1).padStart(2, '0')}
+                              </span>
+                            </div>
+                          )}
+                          <div className="p-3 pb-1.5">
+                            <p className="m-0 font-serif text-sm font-bold text-maroon group-hover:text-gold-dark leading-snug">
+                              {isKn ? b.knName : b.name}
+                            </p>
+                            <p className="m-0 text-[10px] text-muted mt-0.5">
+                              {isKn ? b.name : b.knName}
+                            </p>
+                          </div>
                         </div>
-                        <div className="mt-2.5 flex items-center justify-between text-[11px] font-bold text-green-700 border-t border-gold/20 pt-1.5">
+                        <div className="px-3 pb-3 pt-1.5 mt-1 flex items-center justify-between text-[11px] font-bold text-green-700 border-t border-gold/20">
                           <span>{isKn ? 'ಆರ್ಡರ್' : 'Order'}</span>
                           <WhatsAppIcon className="w-3.5 h-3.5" />
                         </div>

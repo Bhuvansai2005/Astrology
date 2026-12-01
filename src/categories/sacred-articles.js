@@ -45,7 +45,7 @@ export const sacredArticlesBooks = [
     "title": "ಸ್ಪಟಿಕ ಮಾಲೆ",
     "sanskritLabel": "SPATIKA",
     "price": 450,
-    "imageUrl": "/images/sacred-articles/spatika-mala.jpg",
+    "imageUrl": "/images/sacred-articles/spatika-mala.webp",
     "category": "sacred-articles",
     "description": "ಶುದ್ಧ ನೈಸರ್ಗಿಕ ಸ್ಪಟಿಕ, ದೇಹದ ಶಾಖ ನಿಯಂತ್ರಣ, ಧ್ಯಾನ-ಜಪ ಸಿದ್ಧಿ ಹಾಗೂ ಮಾನಸಿಕ ಪ್ರಶಾಂತತೆಗಾಗಿ ಶ್ರೇಷ್ಠ ಮಾಲೆ.",
     "englishTitle": "Spatika Mala"
@@ -55,7 +55,7 @@ export const sacredArticlesBooks = [
     "title": "ನವರತ್ನಗಳು",
     "sanskritLabel": "NAVARATNA",
     "price": 1200,
-    "imageUrl": "/images/sacred-articles/navaratna.jpg",
+    "imageUrl": "/images/sacred-articles/navaratna.webp",
     "category": "sacred-articles",
     "description": "ನವಗ್ರಹ ದೋಷ ನಿವಾರಣೆ, ಗ್ರಹಬಲ ವೃದ್ಧಿ ಹಾಗೂ ಭಾಗ್ಯೋದಯಕ್ಕಾಗಿ ಪರೀಕ್ಷಿತ ಅಧಿಕೃತ ನೈಸರ್ಗಿಕ ರತ್ನಗಳು.",
     "englishTitle": "Navaratnas"
@@ -65,7 +65,7 @@ export const sacredArticlesBooks = [
     "title": "ಆಧ್ಯಾತ್ಮಿಕ ಬ್ರಾಸ್ಲೈಟ್ಗಳು",
     "sanskritLabel": "KANKANA",
     "price": 350,
-    "imageUrl": "/images/sacred-articles/bracelets.jpg",
+    "imageUrl": "/images/sacred-articles/bracelets.webp",
     "category": "sacred-articles",
     "description": "ರುದ್ರಾಕ್ಷಿ, ಸ್ಪಟಿಕ ಹಾಗೂ ನೈಸರ್ಗಿಕ ರತ್ನ-ಹರಳುಗಳಿಂದ ಸಿದ್ಧಪಡಿಸಲಾದ ಪವಿತ್ರ ಆಧ್ಯಾತ್ಮಿಕ ರಕ್ಷಾ ಬ್ರೇಸ್ಲೆಟ್‌ಗಳು.",
     "englishTitle": "Sacred Energy Bracelets"
