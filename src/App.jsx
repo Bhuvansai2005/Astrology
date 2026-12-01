@@ -24,6 +24,7 @@ const OtherServicesPage = lazy(() =>
 const RitualServicesPage = lazy(() => import('./pages/RitualServicesPage'));
 const ConsultancyServicePage = lazy(() => import('./pages/ConsultancyServicePage'));
 const DivineStorePage = lazy(() => import('./pages/DivineStorePage'));
+const DigitalBooksPage = lazy(() => import('./pages/DigitalBooksPage'));
 const YantrasPage = lazy(() => import('./pages/YantrasPage'));
 const ClassesPage = lazy(() => import('./pages/ClassesPage'));
 const AnnouncementsPage = lazy(() => import('./pages/AnnouncementsPage'));
@@ -82,6 +83,8 @@ export default function App() {
               <Route path="/services/consultations/:type" element={<ConsultancyServicePage />} />
               <Route path="/divine-store" element={<DivineStorePage />} />
               <Route path="/divine-store/:item" element={<DivineStorePage />} />
+              <Route path="/digital-books" element={<DigitalBooksPage />} />
+              <Route path="/digital-books/:bookId" element={<DigitalBooksPage />} />
               <Route path="/yantras" element={<YantrasPage />} />
               <Route path="/classes" element={<ClassesPage />} />
               <Route path="/announcements" element={<AnnouncementsPage />} />

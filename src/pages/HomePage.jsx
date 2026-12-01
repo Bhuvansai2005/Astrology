@@ -8,6 +8,7 @@ import { WhatsAppIcon } from '../components/SocialIcons';
 import { useLanguage, useRevealOnScroll } from '../hooks';
 import { BUSINESS, HERO_IMAGES } from '../config';
 import { DIVINE_STORE_ITEMS } from '../data/divineStore';
+import { DIGITAL_BOOKS } from '../data/digitalBooks';
 
 const OTHER_FACILITIES = [
   {
@@ -40,95 +41,6 @@ const OTHER_FACILITIES = [
     enCategory: 'Property & Deal Timing',
     icon: '⚖',
   }
-];
-
-const DIGITAL_BOOKS = [
-  {
-    id: 'magha-masada-mahatme',
-    image: '/images/digital-books/magha-masada-mahatme.webp',
-    width: 308,
-    height: 423,
-    isBannerCover: false,
-    titleKn: 'ಮಾಘ ಮಾಸದ ಮಹಾತ್ಮೆ',
-    titleEn: 'Magha Masada Mahatme',
-    subtitleKn:
-      'ಶಾಸ್ತ್ರೋಕ್ತ ಮಹಾತ್ಮೆ, ಪೌರಾಣಿಕ ಕಥೆಗಳು, ಮಾಘ ಸ್ನಾನದ ವಿಧಿ-ವಿಧಾನ, ವ್ರತಗಳು ಮತ್ತು ವೈಜ್ಞಾನಿಕ ವಿಶ್ಲೇಷಣೆಯ ಸಮಗ್ರ ಕೈಪಿಡಿ',
-    subtitleEn:
-      'Comprehensive guide covering shastric significance, Puranic stories, Magha Snana rituals, vratas, and scientific analysis.',
-    authorKn: 'ಚಂದ್ರಶೇಖರ್ ಆದ್ಯ (ಜ್ಯೋತಿಷಿಗಳು ಹಾಗೂ ವಾಸ್ತು ತಜ್ಞರು, ಹಲಗೂರು)',
-    authorEn: 'Chandrashekar Adya (Astrologer & Vastu Expert, Halaguru)',
-    publisherKn: 'ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ, ಹಲಗೂರು',
-    publisherEn: 'Adya Pustaka Bhandara, Halaguru',
-    whatsappMsgKn:
-      'ನಮಸ್ಕಾರ, "ಮಾಘ ಮಾಸದ ಮಹಾತ್ಮೆ" ಡಿಜಿಟಲ್ ಪುಸ್ತಕದ ಬಗ್ಗೆ ಮಾಹಿತಿ ಮತ್ತು ಖರೀದಿಸಲು ವಿವರಗಳನ್ನು ತಿಳಿಸಿ.',
-    whatsappMsgEn:
-      'Namaste, I would like to enquire and buy the digital book "Magha Masada Mahatme" by Chandrashekar Adya.',
-  },
-  {
-    id: 'drishti-badhe-samagra-pustaka',
-    image: '/images/digital-books/drishti-badhe.webp',
-    width: 874,
-    height: 274,
-    isBannerCover: true,
-    chaptersKn: '೧೨ ಅಧ್ಯಾಯಗಳ ಸಮಗ್ರ ಸಂಶೋಧನಾತ್ಮಕ ಕೈಪಿಡಿ',
-    chaptersEn: '12-Chapter Research Handbook',
-    titleKn: 'ದೃಷ್ಟಿ ಬಾಧೆ — ಸಮಗ್ರ ಪುಸ್ತಕ',
-    titleEn: 'Drishti Badhe — Samagra Pustaka',
-    subtitleKn:
-      'ತತ್ವ, ವೈಜ್ಞಾನಿಕ ದೃಷ್ಟಿಕೋನ, ಲಕ್ಷಣಗಳು, ಪರಿಹಾರೋಪಾಯಗಳು ಹಾಗೂ ದೃಷ್ಟಿ ಮಹದೇವರ ಸ್ತೋತ್ರಗಳ ಸಮಗ್ರ ಸಂಶೋಧನಾತ್ಮಕ ಕೈಪಿಡಿ (೧೨ ಅಧ್ಯಾಯಗಳು)',
-    subtitleEn:
-      'Comprehensive research handbook on principles, scientific perspective, symptoms, remedies, and Drishti Mahadeva stotras (12 chapters).',
-    authorKn: 'ಚಂದ್ರಶೇಖರ ಆದ್ಯ',
-    authorEn: 'Chandrashekar Adya',
-    publisherKn: 'ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ ಹಲಗೂರು, ಬೆಂಗಳೂರು',
-    publisherEn: 'Adya Pustaka Bhandara, Halaguru & Bengaluru',
-    whatsappMsgKn:
-      'ನಮಸ್ಕಾರ, "ದೃಷ್ಟಿ ಬಾಧೆ — ಸಮಗ್ರ ಪುಸ್ತಕ" ಡಿಜಿಟಲ್ ಪುಸ್ತಕದ ಬಗ್ಗೆ ಮಾಹಿತಿ ಮತ್ತು ಖರೀದಿಸಲು ವಿವರಗಳನ್ನು ತಿಳಿಸಿ.',
-    whatsappMsgEn:
-      'Namaste, I would like to enquire and buy the digital book "Drishti Badhe — Samagra Pustaka" by Chandrashekar Adya.',
-  },
-  {
-    id: 'shivaratriya-mahatme',
-    image: '/images/digital-books/shivaratriya-mahatme.webp',
-    width: 314,
-    height: 401,
-    isBannerCover: false,
-    titleKn: 'ಶಿವರಾತ್ರಿಯ ಮಹಾತ್ಮೆ',
-    titleEn: 'Shivaratriya Mahatme',
-    subtitleKn:
-      'ಪುರಾಣ ಕಥೆಗಳು, ಪೂಜಾ ವಿಧಾನ, ವೈಜ್ಞಾನಿಕ ಮಹತ್ವ ಮತ್ತು ಪವಿತ್ರ ಅಷ್ಟಕಗಳ ಸಂಪೂರ್ಣ ಕೈಪಿಡಿ',
-    subtitleEn:
-      'Complete guide covering Puranic stories, pooja procedures, scientific significance, and sacred ashtakas.',
-    authorKn: 'ಚಂದ್ರಶೇಖರ ಆದ್ಯ',
-    authorEn: 'Chandrashekar Adya',
-    publisherKn: 'ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ, ಹಲಗೂರು',
-    publisherEn: 'Adya Pustaka Bhandara, Halaguru',
-    whatsappMsgKn:
-      'ನಮಸ್ಕಾರ, "ಶಿವರಾತ್ರಿಯ ಮಹಾತ್ಮೆ" ಡಿಜಿಟಲ್ ಪುಸ್ತಕದ ಬಗ್ಗೆ ಮಾಹಿತಿ ಮತ್ತು ಖರೀದಿಸಲು ವಿವರಗಳನ್ನು ತಿಳಿಸಿ.',
-    whatsappMsgEn:
-      'Namaste, I would like to enquire and buy the digital book "Shivaratriya Mahatme" by Chandrashekar Adya.',
-  },
-  {
-    id: 'sri-dhanurmasa-mahatme',
-    image: '/images/digital-books/sri-dhanurmasa-mahatme.webp',
-    width: 310,
-    height: 407,
-    isBannerCover: false,
-    titleKn: 'ಶ್ರೀ ಧನುರ್ಮಾಸ ಮಹಾತ್ಮೆ',
-    titleEn: 'Sri Dhanurmasa Mahatme',
-    subtitleKn:
-      'ಪುರಾಣ, ಜ್ಯೋತಿಷ್ಯ, ವೈಜ್ಞಾನಿಕ ವಿಶ್ಲೇಷಣೆ, ಪೂಜಾ ವಿಧಾನ ಹಾಗೂ ನಿತ್ಯ ಸ್ತೋತ್ರಗಳ ಸಮಗ್ರ ಕೈಪಿಡಿ',
-    subtitleEn:
-      'Comprehensive guide covering Puranic lore, astrology, scientific analysis, pooja procedures, and daily stotras.',
-    authorKn: 'ಚಂದ್ರಶೇಖರ ಆದ್ಯ',
-    authorEn: 'Chandrashekar Adya',
-    publisherKn: 'ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ, ಹಲಗೂರು',
-    publisherEn: 'Adya Pustaka Bhandara, Halaguru',
-    whatsappMsgKn:
-      'ನಮಸ್ಕಾರ, "ಶ್ರೀ ಧನುರ್ಮಾಸ ಮಹಾತ್ಮೆ" ಡಿಜಿಟಲ್ ಪುಸ್ತಕದ ಬಗ್ಗೆ ಮಾಹಿತಿ ಮತ್ತು ಖರೀದಿಸಲು ವಿವರಗಳನ್ನು ತಿಳಿಸಿ.',
-    whatsappMsgEn:
-      'Namaste, I would like to enquire and buy the digital book "Sri Dhanurmasa Mahatme" by Chandrashekar Adya.',
-  },
 ];
 
 export default function HomePage() {
@@ -547,131 +459,62 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 7. Digital Books (Enquire to Buy) */}
-      <section id="digital-books-section" className="py-8 md:py-10 bg-cream-warm border-b border-line">
+      {/* 7. Digital Books */}
+      <section id="digital-books-section" className="py-6 md:py-8 bg-cream-warm border-b border-line">
         <Container>
           <div
             ref={digitalBooksRef}
             className={`transition-all duration-700 ${isDigitalBooksVisible ? 'animate-reveal-up' : 'opacity-0 translate-y-[25px]'
               }`}
           >
-            <div className="mb-6 text-center">
-              <div className="mb-1.5 inline-flex items-center gap-2 border border-gold/70 bg-cream-light px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-maroon shadow-xs">
-                <span>{isKn ? '07 • ಡಿಜಿಟಲ್ ಪುಸ್ತಕಗಳು' : '07 • DIGITAL BOOKS'}</span>
+            <div className="mx-auto max-w-4xl border-2 border-maroon bg-cream-light p-1.5 shadow-sm">
+              <div className="border border-gold px-5 py-8 text-center sm:px-10 md:py-10">
+                <p className="m-0 text-xs tracking-[0.3em] text-maroon" aria-hidden="true">
+                  ॥ ॐ ॥
+                </p>
+                <OptimizedImage
+                  src="/images/brand/adya-logo.jpeg"
+                  alt={isKn ? 'ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ' : 'Adya Pustaka Bhandara'}
+                  width="160"
+                  height="96"
+                  loading="lazy"
+                  decoding="async"
+                  pictureClassName="mx-auto my-3 block h-20 w-32 sm:h-24 sm:w-40"
+                  className="h-full w-full object-contain"
+                />
+                <p className="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+                  {isKn ? '07 • ಡಿಜಿಟಲ್ ಪುಸ್ತಕಗಳು' : '07 • DIGITAL BOOKS'}
+                </p>
+                <div className="mx-auto my-4 flex max-w-sm items-center gap-3 text-gold" aria-hidden="true">
+                  <span className="h-px flex-1 bg-gold/60" />
+                  <span className="text-sm">◆</span>
+                  <span className="h-px flex-1 bg-gold/60" />
+                </div>
+                <h2 className="m-0 font-serif text-2xl font-semibold leading-snug text-maroon sm:text-3xl">
+                  {isKn ? 'ಲಭ್ಯವಿರುವ ಡಿಜಿಟಲ್ ಗ್ರಂಥಗಳು' : 'Available Digital Books'}
+                </h2>
+                <p className="mx-auto mb-6 mt-2 max-w-xl text-sm leading-relaxed text-muted">
+                  {isKn
+                    ? 'ವಿವರಗಳನ್ನು ನೋಡಲು ಹಾಗೂ ಖರೀದಿಗೆ ವಿಚಾರಿಸಲು ಕೆಳಗಿನ ಡಿಜಿಟಲ್ ಪುಸ್ತಕದ ಹೆಸರನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ.'
+                    : 'Click any digital book below to view full details and enquire to purchase.'}
+                </p>
+
+                <div className="mb-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                  {DIGITAL_BOOKS.map((book) => (
+                    <Link
+                      key={book.id}
+                      to={`/digital-books/${book.id}`}
+                      className="grid min-h-[72px] place-items-center border border-gold/70 bg-white/70 px-3 py-2 font-serif text-sm font-semibold leading-tight text-maroon transition-all duration-200 hover:bg-maroon hover:text-white hover:-translate-y-1 hover:shadow-xs active:scale-[0.98] sm:text-base"
+                    >
+                      {isKn ? book.titleKn : book.titleEn}
+                    </Link>
+                  ))}
+                </div>
+
+                <Button variant="primary" href="/digital-books">
+                  {isKn ? 'ಎಲ್ಲಾ ಡಿಜಿಟಲ್ ಪುಸ್ತಕಗಳನ್ನು ವೀಕ್ಷಿಸಿ' : 'View Digital Books'} <span>→</span>
+                </Button>
               </div>
-              <h2 className="font-serif text-2xl font-bold text-maroon sm:text-3xl">
-                {isKn ? 'ಲಭ್ಯವಿರುವ ಡಿಜಿಟಲ್ ಗ್ರಂಥಗಳು' : 'Available Digital Editions'}
-              </h2>
-              <p className="mx-auto mt-1.5 max-w-2xl text-sm text-ink-muted">
-                {isKn
-                  ? 'ಚಂದ್ರಶೇಖರ ಆದ್ಯ ವಿರಚಿತ ಮತ್ತು ಆದ್ಯ ಪುಸ್ತಕ ಭಂಡಾರ ಪ್ರಕಟಿತ ೪ ಶಾಸ್ತ್ರೀಯ ಹಾಗೂ ಸಂಶೋಧನಾತ್ಮಕ ಡಿಜಿಟಲ್ ಪುಸ್ತಕಗಳು — ಖರೀದಿಗೆ ನೇರವಾಗಿ ವಿಚಾರಿಸಿ.'
-                  : 'Four authentic Puranic, shastric, and research digital editions authored by Chandrashekar Adya — enquire directly to purchase.'}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {DIGITAL_BOOKS.map((book) => {
-                const title = isKn ? book.titleKn : book.titleEn;
-                const secondaryTitle = isKn ? book.titleEn : book.titleKn;
-                const subtitle = isKn ? book.subtitleKn : book.subtitleEn;
-                const author = isKn ? book.authorKn : book.authorEn;
-                const publisher = isKn ? book.publisherKn : book.publisherEn;
-                const whatsappUrl = `${BUSINESS.whatsapp}?text=${encodeURIComponent(
-                  isKn ? book.whatsappMsgKn : book.whatsappMsgEn
-                )}`;
-
-                return (
-                  <article
-                    key={book.id}
-                    className="group flex flex-col border-2 border-maroon/25 bg-cream-light p-1.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-maroon/70 hover:shadow-md"
-                  >
-                    <div className="flex flex-1 flex-col border border-gold/60 bg-white/85 p-3.5">
-                      <div
-                        className={`relative mb-3 overflow-hidden border border-gold/50 aspect-[3/4] ${
-                          book.isBannerCover
-                            ? 'flex flex-col justify-between bg-gradient-to-b from-[#19227a] via-[#222f9e] to-[#171f6b] p-3 text-center'
-                            : 'bg-paper'
-                        }`}
-                      >
-                        <span className="absolute right-2 top-2 z-10 border border-gold/80 bg-maroon/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cream-light shadow-xs">
-                          {isKn ? 'ಡಿಜಿಟಲ್ ಪುಸ್ತಕ' : 'Digital Book'}
-                        </span>
-
-                        {book.isBannerCover ? (
-                          <>
-                            <div className="pt-6 text-[11px] font-medium tracking-wide text-gold/90">
-                              ॥ ಶ್ರೀ ಗುರುಭ್ಯೋ ನಮಃ ॥ ॐ ॥
-                            </div>
-                            <OptimizedImage
-                              src={book.image}
-                              alt={title}
-                              width={book.width}
-                              height={book.height}
-                              loading="lazy"
-                              decoding="async"
-                              pictureClassName="my-auto block w-full"
-                              className="h-auto w-full rounded-sm object-contain shadow-md transition-transform duration-500 group-hover:scale-[1.03]"
-                            />
-                            <div className="border-t border-gold/40 pt-2 text-[11px] font-medium text-white/90">
-                              <p className="font-serif font-semibold text-gold">
-                                {isKn ? book.chaptersKn : book.chaptersEn}
-                              </p>
-                              <p className="mt-0.5 text-[10px] text-white/75">{author}</p>
-                            </div>
-                          </>
-                        ) : (
-                          <OptimizedImage
-                            src={book.image}
-                            alt={title}
-                            width={book.width}
-                            height={book.height}
-                            loading="lazy"
-                            decoding="async"
-                            pictureClassName="block h-full w-full"
-                            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                          />
-                        )}
-                      </div>
-
-                      <h3 className="font-serif text-base font-bold leading-snug text-maroon">
-                        {title}
-                      </h3>
-                      <p className="mt-0.5 text-[11px] font-medium text-gold-deep">
-                        {secondaryTitle}
-                      </p>
-
-                      <p className="mt-2 flex-1 text-xs leading-relaxed text-ink-muted">
-                        {subtitle}
-                      </p>
-
-                      <div className="mt-3 space-y-1 border-t border-gold/30 pt-2.5 text-[11px] text-ink-muted">
-                        <p>
-                          <span className="font-semibold text-ink">
-                            {isKn ? 'ಲೇಖಕರು:' : 'Author:'}
-                          </span>{' '}
-                          {author}
-                        </p>
-                        <p>
-                          <span className="font-semibold text-ink">
-                            {isKn ? 'ಪ್ರಕಾಶನ:' : 'Publisher:'}
-                          </span>{' '}
-                          {publisher}
-                        </p>
-                      </div>
-
-                      <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3.5 inline-flex w-full items-center justify-center gap-2 border border-maroon bg-maroon px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-white transition-all duration-200 hover:bg-maroon-dark hover:shadow-sm active:scale-[0.98]"
-                      >
-                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                        <span>{isKn ? 'ಖರೀದಿಗೆ ವಿಚಾರಿಸಿ' : 'Enquire to Buy'}</span>
-                      </a>
-                    </div>
-                  </article>
-                );
-              })}
             </div>
           </div>
         </Container>
